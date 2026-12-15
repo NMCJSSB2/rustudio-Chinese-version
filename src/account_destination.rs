@@ -770,7 +770,7 @@ impl Picker {
                     );
                     egui::Popup::menu(&button)
                         .width(creator_width)
-                        .close_behavior(egui::Popup关闭Behavior::关闭OnClickOutside)
+                        .close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside)
                         .show(|ui| {
                             // An open popup retains its previous size. Give the scroll area the
                             // new height when the asynchronous membership list arrives.

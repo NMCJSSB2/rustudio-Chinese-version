@@ -21,12 +21,12 @@ use crate::anim_editor::theme::AceTheme;
 pub enum DialogOutcome {
     #[default]
     None,
-    创建New(String),
-    保存As(String),
+    CreateNew(String),
+    SaveAs(String),
     RenameKeyframe(Tick, String),
     PromoteToCurves,
     ApplyReduction(AnimationData),
-    确定Fbx导入 {
+    ConfirmFbxImport {
         path: PathBuf,
         bytes: Option<Vec<u8>>,
         scale_factor: f32,
@@ -36,8 +36,8 @@ pub enum DialogOutcome {
     FetchExistingAnimations {
         group_id: Option<u64>,
     },
-    导入FromRoblox(u64),
-    提交PublishToRoblox {
+    ImportFromRoblox(u64),
+    SubmitPublishToRoblox {
         title: String,
         description: String,
         group_id: Option<u64>,
@@ -106,7 +106,7 @@ pub fn show_start_screen(ui: &mut Ui, state: &mut EditorState, theme: &AceTheme)
             ui.add_space(2.);
             ui.horizontal(|ui| {
                 if ui.button("从 Roblox 导入…").clicked() {
-                    state.active_dialog = ActiveDialog::导入FromRoblox {
+                    state.active_dialog = ActiveDialog::ImportFromRoblox {
                         asset_id_text: String::new(),
                         error: None,
                         loading: false,
@@ -154,7 +154,7 @@ pub fn show_active_dialog(
     match &mut dialog {
         ActiveDialog::None | ActiveDialog::EditEvents(_) => {}
 
-        ActiveDialog::创建NewAnimation { name, error } => {
+        ActiveDialog::CreateNewAnimation { name, error } => {
             show_text_entry_window(
                 ctx,
                 "新建动画",
@@ -169,7 +169,7 @@ pub fn show_active_dialog(
                     if trimmed.is_empty() {
                         Err("动画名称不能为空。".to_string())
                     } else {
-                        outcome = DialogOutcome::创建New(trimmed);
+                        outcome = DialogOutcome::CreateNew(trimmed);
                         Ok(())
                     }
                 },
@@ -177,7 +177,7 @@ pub fn show_active_dialog(
             );
         }
 
-        ActiveDialog::保存As { name, error } => {
+        ActiveDialog::SaveAs { name, error } => {
             show_text_entry_window(
                 ctx,
                 "动画另存为",
@@ -192,7 +192,7 @@ pub fn show_active_dialog(
                     if trimmed.is_empty() {
                         Err("动画名称不能为空。".to_string())
                     } else {
-                        outcome = DialogOutcome::保存As(trimmed);
+                        outcome = DialogOutcome::SaveAs(trimmed);
                         Ok(())
                     }
                 },
@@ -200,7 +200,7 @@ pub fn show_active_dialog(
             );
         }
 
-        ActiveDialog::覆盖确定 { name, .. } => {
+        ActiveDialog::OverwriteConfirm { name, .. } => {
             egui::Window::new("覆盖动画")
                 .frame(crate::anim_editor::surfaces::window(ctx))
                 .order(egui::Order::Foreground)
@@ -229,7 +229,7 @@ pub fn show_active_dialog(
                             )
                             .clicked()
                         {
-                            outcome = DialogOutcome::保存As(name.clone());
+                            outcome = DialogOutcome::SaveAs(name.clone());
                             close_dialog = true;
                         }
                         if ui
@@ -297,9 +297,9 @@ pub fn show_active_dialog(
         ActiveDialog::ChangeFps { text, error } => {
             show_text_entry_window(
                 ctx,
-                "自定义帧率",
+                "Custom帧率",
                 " ",
-                "自定义帧率 [FPS]",
+                "Custom帧率 [FPS]",
                 text,
                 error,
                 "确定",
@@ -333,9 +333,9 @@ pub fn show_active_dialog(
         ActiveDialog::ChangeGridSpeed { text, error } => {
             show_text_entry_window(
                 ctx,
-                "自定义网格速度",
+                "Custom网格速度",
                 " ",
-                "自定义网格速度 [studs/s]",
+                "Custom网格速度 [studs/s]",
                 text,
                 error,
                 "确定",
@@ -349,7 +349,7 @@ pub fn show_active_dialog(
                         .parse::<f64>()
                         .map_err(|_| "请输入有效数字。".to_string())?;
                     let ceiled = parsed.ceil() as f32;
-                    state.settings.grid_speed = GridSpeedSetting::自定义(ceiled);
+                    state.settings.grid_speed = GridSpeedSetting::Custom(ceiled);
                     let _ = state.settings.save();
                     Ok(())
                 },
@@ -360,9 +360,9 @@ pub fn show_active_dialog(
         ActiveDialog::ChangePlaybackSpeed { text, error } => {
             show_text_entry_window(
                 ctx,
-                "自定义播放速度",
+                "Custom播放速度",
                 " ",
-                "自定义播放速度",
+                "Custom播放速度",
                 text,
                 error,
                 "确定",
@@ -570,7 +570,7 @@ pub fn show_active_dialog(
                 });
         }
 
-        ActiveDialog::导入Settings(imp) => {
+        ActiveDialog::ImportSettings(imp) => {
             egui::Window::new("动画导入设置")
                 .frame(crate::anim_editor::surfaces::window(ctx))
                 .order(egui::Order::Foreground)
@@ -588,7 +588,7 @@ pub fn show_active_dialog(
                             ui.label(RichText::new("绑定类型：").color(theme.dialog_text));
                             ui.horizontal(|ui| {
                                 ui.radio_value(&mut imp.rig_type_index, 0, "R15");
-                                ui.radio_value(&mut imp.rig_type_index, 1, "自定义");
+                                ui.radio_value(&mut imp.rig_type_index, 1, "Custom");
                             });
                             ui.end_row();
 
@@ -664,7 +664,7 @@ pub fn show_active_dialog(
                                 .ok()
                                 .filter(|&v| v > 0.0)
                                 .unwrap_or(1.0);
-                            outcome = DialogOutcome::确定Fbx导入 {
+                            outcome = DialogOutcome::ConfirmFbxImport {
                                 path: imp.fbx_path.clone().unwrap_or_default(),
                                 bytes: imp.fbx_bytes.clone(),
                                 scale_factor: (unit.factor * mult) as f32,
@@ -781,7 +781,7 @@ pub fn show_active_dialog(
                 });
         }
 
-        ActiveDialog::导入FromRoblox {
+        ActiveDialog::ImportFromRoblox {
             asset_id_text,
             error,
             loading,
@@ -851,7 +851,7 @@ pub fn show_active_dialog(
                                 {
                                     *error = None;
                                     *loading = true;
-                                    outcome = DialogOutcome::导入FromRoblox(id);
+                                    outcome = DialogOutcome::ImportFromRoblox(id);
                                 } else {
                                     *error = Some(
                                         "请输入有效的数字动画 ID、rbxassetid:// URI 或 Roblox URL。"
@@ -1272,7 +1272,7 @@ fn show_publish_to_roblox_window(
                     .clicked()
                 {
                     ps.status = PublishStatus::Uploading;
-                    *outcome = DialogOutcome::提交PublishToRoblox {
+                    *outcome = DialogOutcome::SubmitPublishToRoblox {
                         title: ps.title.trim().to_string(),
                         description: ps.description.trim().to_string(),
                         group_id: current_group,

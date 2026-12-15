@@ -207,7 +207,7 @@ fn format_cloud_save_message(
 /// Formats Studio's exact purple `MESSAGE_SYSTEM` Output line when a cloud
 /// publish or save fails.
 fn format_cloud_save_failed(vt: VersionType, place_name: &str) -> String {
-    if vt == VersionType::已发布 {
+    if vt == VersionType::Published {
         format!("{place_name} publish failed.")
     } else {
         format!("{place_name} save failed.")
@@ -1136,9 +1136,9 @@ impl CloudUi {
                 } else {
                     let version = api.upload_place(job.universe, job.place, &bytes, false, job.vt)
                         .map_err(|err| err.0)?;
-                    SaveOutcome::已保存 { version }
+                    SaveOutcome::Saved { version }
                 };
-                if let SaveOutcome::已保存 { version } = outcome {
+                if let SaveOutcome::Saved { version } = outcome {
                     if let Some(av) = avatar_type {
                         if let Err(err) = api.set_universe_avatar_type(origin.universe_id, av) {
                             let _ = tx.send(Msg::Log(
@@ -3703,7 +3703,7 @@ impl Editor {
                                         })
                                         .to_string();
                                     self.system(format_cloud_save_message(save.vt, &place_name, "", false, None));
-                                    if save.vt == VersionType::已发布 {
+                                    if save.vt == VersionType::Published {
                                         let universe_id = live.origin
                                             .as_ref()
                                             .map(|o| o.universe_id)
@@ -4799,7 +4799,7 @@ impl Editor {
             self.cloud.toasts.clear_publishing();
             if save.from_dialog && self.cloud_upload_mode().is_some() {
                 self.cloud.upload_result = Some(Err(error));
-            } else if save.vt == VersionType::已发布 {
+            } else if save.vt == VersionType::Published {
                 self.cloud.toasts.show_publish_failed(&place_name);
                 self.cloud.save_error = Some(error);
             } else {
@@ -4884,14 +4884,14 @@ impl Editor {
                 self.cloud.upload_result = None;
             }
             if !from_dialog {
-                if vt == VersionType::已发布 {
+                if vt == VersionType::Published {
                     self.cloud.toasts.show_publishing(&live_place_name);
                 } else {
                     self.cloud.toasts.show_saving(&live_place_name);
                 }
             }
             // MESSAGE_SYSTEM purple status line.
-            self.system(if vt == VersionType::已发布 {
+            self.system(if vt == VersionType::Published {
                 "已向服务器发送发布消息。"
             } else {
                 "正在保存到 Roblox..."
@@ -4948,7 +4948,7 @@ impl Editor {
             self.cloud.upload_result = None;
         }
         if !from_dialog {
-            if vt == VersionType::已发布 {
+            if vt == VersionType::Published {
                 self.cloud.toasts.show_publishing(&toast_place_name);
             } else {
                 self.cloud.toasts.show_saving(&toast_place_name);
@@ -4974,7 +4974,7 @@ impl Editor {
             .unwrap_or("")
             .to_string();
         match result {
-            Ok(SaveOutcome::已保存 { version }) => {
+            Ok(SaveOutcome::Saved { version }) => {
                 self.cloud.last_saved = Some((version, job.vt));
                 let moved = current && job.relink && self.live_team_create_ids().is_none() && job.origin.is_some();
                 let still_editing = (job.is_save_as && !moved && !job.source_place_name.is_empty())
@@ -4986,7 +4986,7 @@ impl Editor {
                     job.is_save_as,
                     still_editing,
                 ));
-                if job.vt == VersionType::已发布 {
+                if job.vt == VersionType::Published {
                     self.cloud.toasts.show_published(&place_name, job.universe);
                 } else {
                     self.cloud.toasts.show_saved(&place_name);
@@ -5027,7 +5027,7 @@ impl Editor {
                 self.cloud.toasts.clear_publishing();
                 // MESSAGE_SYSTEM purple failure line, followed by the detailed error reason.
                 self.system(format_cloud_save_failed(job.vt, &place_name));
-                if job.vt == VersionType::已发布 {
+                if job.vt == VersionType::Published {
                     self.error(format!("发布时出错：{error}"));
                 } else {
                     self.error(error.clone());
@@ -5427,10 +5427,10 @@ impl Editor {
             ui.label(RichText::new("这是本地副本").strong());
             ui.label(format!(
                 "其他人可能正在编辑 {exp}. {} 此副本将用你的版本替换服务器副本 after checking the current version.",
-                if vt == VersionType::已发布 { "Publishing" } else { "Saving" }
+                if vt == VersionType::Published { "Publishing" } else { "Saving" }
             ));
             ui.horizontal(|ui| {
-                let label = if vt == VersionType::已发布 { "仍发布到 Roblox" } else { "仍保存到 Roblox" };
+                let label = if vt == VersionType::Published { "仍发布到 Roblox" } else { "仍保存到 Roblox" };
                 if ui.button(label).clicked() {
                     pick = Some(true);
                 }
