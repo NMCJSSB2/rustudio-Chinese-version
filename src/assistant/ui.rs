@@ -369,7 +369,7 @@ fn render_selectable_message_box(ui: &mut egui::Ui, msg_key: &str, text: &str) {
                 if pill_button(ui, "全选", pill_bg(), text_bright()).clicked() {
                     select_all = true;
                 }
-                if pill_button(ui, "Done", pill_bg(), text_muted()).clicked() {
+                if pill_button(ui, "完成", pill_bg(), text_muted()).clicked() {
                     close_select = true;
                 }
             });
@@ -1024,7 +1024,7 @@ impl Editor {
                                                 let q_resp = ui.add(
                                                     egui::TextEdit::singleline(&mut q.answer)
                                                         .desired_width(f32::INFINITY)
-                                                        .hint_text("Type an answer…"),
+                                                        .hint_text("输入回答…"),
                                                 );
                                                 assistant_text_edit_long_press_menu(
                                                     ui,
@@ -3056,7 +3056,7 @@ fn render_tool_row(
                 }
                 ui.add_space(8.0);
                 ui.horizontal(|ui| {
-                    if pill_button(ui, "Allow", theme::accent(), theme::text_on(theme::accent())).clicked() {
+                    if pill_button(ui, "允许", theme::accent(), theme::text_on(theme::accent())).clicked() {
                         decision = Some((true, false));
                     }
                     if pill_button(ui, "始终允许", pill_bg(), theme::text()).clicked() {
@@ -4717,7 +4717,7 @@ mod tests {
     #[test]
     fn parses_lists_headings_and_inline_styles() {
         assert_eq!(parse_heading("#### Title"), Some((4, "Title")));
-        assert_eq!(parse_task_item("  - [x] Done"), Some((1, true, "Done")));
+        assert_eq!(parse_task_item("  - [x] Done"), Some((1, true, "完成")));
         assert_eq!(parse_bullet_item("- Item"), Some((0, "Item")));
         assert_eq!(parse_ordered_item("12. Step"), Some((0, "12.", "Step")));
         assert!(is_horizontal_rule("---"));

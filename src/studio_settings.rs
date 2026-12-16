@@ -739,7 +739,7 @@ pub struct Dialog {
     /// Scroll this row (DEFS index) into view once, as a person scrolls to
     /// it (the self-test, when the window is too short for the page).
     pub reveal: Option<usize>,
-    /// Set by the Diagnostics section's "Send Debug Report…" button.
+    /// Set by the Diagnostics section's "发送调试报告…" button.
     pub open_debug_report_requested: bool,
     /// Set by the Addons section's "管理插件扩展…" button.
     pub open_manage_addons_requested: bool,
@@ -953,12 +953,12 @@ impl Dialog {
     fn reset_confirm(&mut self, ctx: &egui::Context) {
         egui::Modal::new(egui::Id::new("studio_settings_reset_confirm")).show(ctx, |ui| {
             ui.set_width(320.0);
-            ui.label(egui::RichText::new("Reset Settings").strong());
+            ui.label(egui::RichText::new("重置设置").strong());
             ui.add_space(6.0);
-            ui.label("Reset every Studio setting to its default?");
+            ui.label("要将所有 Studio 设置恢复为默认值吗？");
             ui.add_space(10.0);
             ui.horizontal(|ui| {
-                if ui.button("Reset All Settings").clicked() {
+                if ui.button("重置所有设置").clicked() {
                     reset_all();
                     self.editing = None;
                     self.confirm_reset = false;
@@ -1269,7 +1269,7 @@ impl Dialog {
                     items[rs::performance_choice(key)].0 == values[level]
                 }))).flatten();
                 ui.horizontal(|ui| {
-                    ui.label("Quality preset");
+                    ui.label("画质预设");
                     egui::ComboBox::from_id_salt("performance_quality_preset")
                         .selected_text(selected.map_or("Custom", |level| labels[level]))
                         .show_ui(ui, |ui| {
@@ -1799,12 +1799,12 @@ impl Dialog {
                 ui.set_width((w - 32.0).max(160.0));
                 ui.spacing_mut().item_spacing = Vec2::new(6.0, 5.0);
                 ui.horizontal(|ui| {
-                    ui.label(egui::RichText::new("Tag / Username:").size(FONT).color(c::text()));
+                    ui.label(egui::RichText::new("标签 / 用户名：").size(FONT).color(c::text()));
                     let te = ui.add(
                         egui::TextEdit::singleline(&mut tag_buf)
                             .desired_width(150.0)
                             .font(FontId::proportional(FONT))
-                            .hint_text("optional (e.g. discord)"),
+                            .hint_text("选填（例如 Discord）"),
                     );
                     if te.changed() {
                         let clean = rustudio_core::log::sanitize_tag(&tag_buf);
@@ -1814,7 +1814,7 @@ impl Dialog {
                 });
                 let sid = crate::debug_report::web_get_sid();
                 ui.horizontal(|ui| {
-                    ui.label(egui::RichText::new("Session ID:").size(FONT).color(c::text()));
+                    ui.label(egui::RichText::new("会话 ID：").size(FONT).color(c::text()));
                     if enabled && !sid.is_empty() {
                         ui.label(
                             egui::RichText::new(&sid)
@@ -1838,7 +1838,7 @@ impl Dialog {
                         copy_logs = true;
                     }
                     if ui
-                        .add_enabled(enabled, egui::Button::new("Send Snapshot / Flush").small())
+                        .add_enabled(enabled, egui::Button::new("发送快照 / 刷新缓冲区").small())
                         .clicked()
                     {
                         flush_now = true;
@@ -1889,7 +1889,7 @@ impl Dialog {
                 ui.set_width((w - 32.0).max(160.0));
                 ui.spacing_mut().item_spacing = Vec2::new(6.0, 4.0);
                 ui.horizontal(|ui| {
-                    if ui.small_button("Send Debug Report…").clicked() {
+                    if ui.small_button("发送调试报告…").clicked() {
                         self.open_debug_report_requested = true;
                     }
                     ui.label(

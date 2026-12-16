@@ -1445,20 +1445,20 @@ impl AssetManager {
         };
 
         draw_hdr("Name", w_name, Some(SortBy::Name));
-        draw_hdr("Type", w_type, Some(SortBy::AssetType));
+        draw_hdr("类型", w_type, Some(SortBy::AssetType));
         draw_hdr("资源 ID", w_id, Some(SortBy::Id));
-        draw_hdr("Creator", w_creator, Some(SortBy::Creator));
-        draw_hdr("Modified", w_mod, Some(SortBy::Modified));
+        draw_hdr("创建者", w_creator, Some(SortBy::Creator));
+        draw_hdr("修改时间", w_mod, Some(SortBy::Modified));
         draw_hdr("Usages", w_usages, None);
 
         // Right-click header to toggle columns.
         hdr_resp.context_menu(|ui| {
             ui.label(RichText::new("列").font(bold(11.5)).color(theme::text_dim()));
             ui.separator();
-            if ui.checkbox(&mut self.persist.columns.asset_type, "Type").changed() { self.mark_dirty(); }
+            if ui.checkbox(&mut self.persist.columns.asset_type, "类型").changed() { self.mark_dirty(); }
             if ui.checkbox(&mut self.persist.columns.id, "资源 ID").changed() { self.mark_dirty(); }
-            if ui.checkbox(&mut self.persist.columns.creator, "Creator").changed() { self.mark_dirty(); }
-            if ui.checkbox(&mut self.persist.columns.modified, "Modified").changed() { self.mark_dirty(); }
+            if ui.checkbox(&mut self.persist.columns.creator, "创建者").changed() { self.mark_dirty(); }
+            if ui.checkbox(&mut self.persist.columns.modified, "修改时间").changed() { self.mark_dirty(); }
             if ui.checkbox(&mut self.persist.columns.usages, "引用（体验内）").changed() { self.mark_dirty(); }
         });
 
@@ -1714,7 +1714,7 @@ impl AssetManager {
             detail_row(ui, "资源 ID", &entry.id.to_string());
             detail_row(ui, "URI", &format!("rbxassetid://{}", entry.id));
             if !entry.creator_name.is_empty() {
-                detail_row(ui, "Creator", &entry.creator_name);
+                detail_row(ui, "创建者", &entry.creator_name);
             }
             if !entry.created.is_empty() {
                 detail_row(ui, "Created", format_short_date(&entry.created));

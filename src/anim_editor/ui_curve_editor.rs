@@ -455,7 +455,7 @@ pub fn show_curve_editor(
         egui::Button::new(egui::RichText::new("Fit").size(11.0).color(theme.text))
             .fill(theme.scrollbar_control),
     );
-    if fit_resp.on_hover_text("Fit Curves to View (F)").clicked() {
+    if fit_resp.on_hover_text("曲线适应视图（F）").clicked() {
         fit_curve_view(state);
     }
 
@@ -1684,20 +1684,20 @@ fn show_tangent_actions_menu(ui: &mut Ui, state: &mut EditorState) -> bool {
         return false;
     };
 
-    if ui.button("Clear Tangent (Auto)").clicked() {
+    if ui.button("清除切线（自动）").clicked() {
         state.add_waypoint();
         set_keyframe_tangent(state, &inst, &path, tick, side, None);
         modified = true;
         ui.close();
     }
-    if ui.button("Zero Tangent").clicked() {
+    if ui.button("切线归零").clicked() {
         state.add_waypoint();
         set_keyframe_tangent(state, &inst, &path, tick, side, Some(0.0));
         modified = true;
         ui.close();
     }
     ui.separator();
-    if ui.button("Clear Both Tangents").clicked() {
+    if ui.button("清除两侧切线").clicked() {
         state.add_waypoint();
         set_keyframe_tangent(state, &inst, &path, tick, TangentSide::Left, None);
         set_keyframe_tangent(state, &inst, &path, tick, TangentSide::Right, None);
@@ -1712,7 +1712,7 @@ fn show_keyframe_actions_menu(ui: &mut Ui, state: &mut EditorState) -> bool {
     let has_sel = !is_selection_empty(&state.selected_keyframes);
 
     if ui
-        .add_enabled(has_sel, egui::Button::new("Delete Selected"))
+        .add_enabled(has_sel, egui::Button::new("删除所选项"))
         .clicked()
     {
         crate::anim_editor::ops::delete_selected_keyframes(state);
@@ -1742,7 +1742,7 @@ fn show_keyframe_actions_menu(ui: &mut Ui, state: &mut EditorState) -> bool {
 
     if has_sel {
         ui.separator();
-        if ui.button("Reset Selected").clicked() {
+        if ui.button("重置所选项").clicked() {
             reset_selected_curve_keyframes(state);
             modified = true;
             ui.close();
@@ -1751,7 +1751,7 @@ fn show_keyframe_actions_menu(ui: &mut Ui, state: &mut EditorState) -> bool {
 
         // Interpolation mode submenu.
         let uniform_mode = common_interpolation_mode(state);
-        ui.menu_button("Interpolation Mode", |ui| {
+        ui.menu_button("插值模式", |ui| {
             for mode in [
                 KeyInterpolationMode::Cubic,
                 KeyInterpolationMode::Linear,
@@ -1771,14 +1771,14 @@ fn show_keyframe_actions_menu(ui: &mut Ui, state: &mut EditorState) -> bool {
             }
         });
 
-        if ui.button("Clear Both Tangents").clicked() {
+        if ui.button("清除两侧切线").clicked() {
             clear_selected_tangents(state);
             modified = true;
             ui.close();
         }
 
         if has_multiple_selected_ticks(&state.selected_keyframes) {
-            ui.menu_button("Generate Curve from Easing", |ui| {
+            ui.menu_button("根据缓动生成曲线", |ui| {
                 for style in [EasingStyle::Bounce, EasingStyle::Elastic] {
                     ui.menu_button(style.as_str(), |ui| {
                         for &dir in EASING_DIRECTION_ORDER {
@@ -1795,7 +1795,7 @@ fn show_keyframe_actions_menu(ui: &mut Ui, state: &mut EditorState) -> bool {
     }
 
     ui.separator();
-    if ui.button("Fit View (F)").clicked() {
+    if ui.button("适应视图（F）").clicked() {
         fit_curve_view(state);
         ui.close();
     }

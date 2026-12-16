@@ -134,13 +134,13 @@ fn show_ik_window_contents(ui: &mut egui::Ui, state: &mut EditorState, theme: &A
                 if state.ik.enabled {
                     ui.horizontal_wrapped(|ui| {
                         ui.radio_value(&mut state.ik.mode, IkMode::BodyPart, "Plant feet")
-                            .on_hover_text("Keep both feet in place when moving the hips, within reach.");
+                            .on_hover_text("移动髋部时，在可达范围内保持双脚位置不变。");
                         ui.radio_value(&mut state.ik.mode, IkMode::FullBody, "Manual pins")
-                            .on_hover_text("Choose which parts stay in place when moving the hips.");
+                            .on_hover_text("选择移动髋部时需要保持不动的部位。");
                     });
                     ui.horizontal_wrapped(|ui| {
-                        ui.checkbox(&mut state.ik.r6_hand_targets, "Hand targets")
-                            .on_hover_text("Add draggable hand controls. Pin an arm to hold its hand in place.");
+                        ui.checkbox(&mut state.ik.r6_hand_targets, "手部目标")
+                            .on_hover_text("添加可拖动的手部控制点。固定手臂即可保持手部位置。");
                         if state.ik.mode == IkMode::FullBody {
                             clear_pins_button(ui, state);
                         }
@@ -254,7 +254,7 @@ fn show_ik_tree_view(ui: &mut egui::Ui, state: &mut EditorState, theme: &AceThem
         .or_else(|| state.rig_cache.hierarchy_order.first().cloned());
 
     let Some(root_name) = root_name else {
-        ui.label(egui::RichText::new("No rig hierarchy detected.").color(theme.dimmed_text));
+        ui.label(egui::RichText::new("未检测到骨架层级结构。").color(theme.dimmed_text));
         return;
     };
 

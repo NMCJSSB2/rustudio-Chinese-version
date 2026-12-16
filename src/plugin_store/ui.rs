@@ -71,7 +71,7 @@ pub struct ManageUi {
     pub confirm_remove: Option<u64>,
     pub import_open: bool,
     pub import_report: Option<String>,
-    /// Set by Manage Plugins on Web when the user clicks "Import Local Plugin…".
+    /// Set by Manage Plugins on Web when the user clicks "导入本地插件…".
     pub import_local_requested: bool,
     /// Visible feedback banner in Manage Plugins after an import attempt: `(message, is_error)`.
     pub import_status: Option<(String, bool)>,
@@ -302,8 +302,8 @@ pub fn show_with_suite(
                         #[cfg(not(target_arch = "wasm32"))]
                         if let Some(dir) = suite_dir {
                             if ui
-                                .small_button("Suite Folder…")
-                                .on_hover_text(format!("Open {}", dir.display()))
+                                .small_button("套件文件夹…")
+                                .on_hover_text(format!("打开 {}", dir.display()))
                                 .clicked()
                             {
                                 actions.push(SuiteAction::OpenSuiteFolder(dir.to_path_buf()));
@@ -378,7 +378,7 @@ pub fn show_with_suite(
                                     ui.horizontal(|ui| {
                                         ui.label(RichText::new(msg).small().color(tint));
                                         ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-                                            if ui.small_button("×").on_hover_text("Dismiss").clicked() {
+                                            if ui.small_button("×").on_hover_text("忽略").clicked() {
                                                 m.ui.import_status = None;
                                             }
                                         });
@@ -432,7 +432,7 @@ pub fn show_with_suite(
                                     }
                                     ui.add_space(6.0);
                                 }
-                                if ui.button("Find Plugins in Creator Store").clicked() {
+                                if ui.button("在创作者商店中查找插件").clicked() {
                                     m.ui.find = true;
                                 }
                             });
@@ -444,12 +444,12 @@ pub fn show_with_suite(
                                     RichText::new(format!("No plugins match \"{q}\".")).color(theme::text_dim()),
                                 );
                                 ui.add_space(8.0);
-                                if ui.button("Clear search").clicked() {
+                                if ui.button("清除搜索").clicked() {
                                     m.ui.plugin_filter.clear();
                                 }
                                 if !q.is_empty() {
                                     ui.add_space(4.0);
-                                    if ui.button(format!("Search Creator Store for \"{q}\"")).clicked() {
+                                    if ui.button(format!("在创作者商店中搜索 \"{q}\"")).clicked() {
                                         m.ui.query = q.clone();
                                         m.ui.find = true;
                                         m.search(client.clone(), q);
@@ -536,7 +536,7 @@ fn filter_bar(ui: &mut egui::Ui, value: &mut String, hint: &str, count: Option<(
         }
         if !value.is_empty() {
             ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-                if ui.small_button("×").on_hover_text("Clear search").clicked() {
+                if ui.small_button("×").on_hover_text("清除搜索").clicked() {
                     value.clear();
                 }
                 if let Some((shown, total)) = count {
@@ -609,7 +609,7 @@ fn suite_section(
     if luau.is_empty() && rust.is_empty() {
         ui.add_space(16.0);
         ui.vertical_centered(|ui| {
-            ui.label(RichText::new("No matching built-in plugins.").color(theme::text_dim()));
+            ui.label(RichText::new("没有匹配的内置插件。").color(theme::text_dim()));
         });
         return;
     }
@@ -715,18 +715,18 @@ fn header_actions(
         #[cfg(any(target_arch = "wasm32", target_os = "android", target_os = "ios"))]
         if ui
             .add(
-                egui::Button::new(RichText::new("Import Local Plugin…").small().color(on_blue))
+                egui::Button::new(RichText::new("导入本地插件…").small().color(on_blue))
                     .fill(blue)
                     .min_size(Vec2::new(0.0, 26.0)),
             )
-            .on_hover_text("Load a local .lua, .luau, .rbxm, or .rbxmx plugin file")
+            .on_hover_text("加载本地 .lua、.luau、.rbxm 或 .rbxmx 插件文件")
             .clicked()
         {
             m.ui.arm_local_import_watch(list);
             m.ui.import_local_requested = true;
         }
         #[cfg(not(any(target_arch = "wasm32", target_os = "android", target_os = "ios")))]
-        if ui.small_button("Import from Studio…").clicked() {
+        if ui.small_button("从 Studio 导入…").clicked() {
             m.ui.import_open = true;
         }
         let n = list.iter().filter(|p| p.has_update()).count();
@@ -746,12 +746,12 @@ fn header_actions(
                 .fill(blue)
                 .min_size(Vec2::new(26.0, 26.0)),
         );
-        if plus.on_hover_text("Find Plugins").clicked() {
+        if plus.on_hover_text("查找插件").clicked() {
             m.ui.find = true;
         }
         if syncing {
             ui.add(egui::Spinner::new().size(14.0))
-                .on_hover_text("Syncing installed plugins…");
+                .on_hover_text("正在同步已安装的插件…");
         } else if let Some(e) = &sync_err {
             ui.label(RichText::new("⚠").color(theme::warn())).on_hover_text(e);
         }
@@ -766,7 +766,7 @@ fn header_actions(
                     .fill(blue)
                     .min_size(Vec2::new(26.0, 26.0)),
             );
-            if plus.on_hover_text("Find Plugins").clicked() {
+            if plus.on_hover_text("查找插件").clicked() {
                 m.ui.find = true;
             }
             let n = list.iter().filter(|p| p.has_update()).count();
@@ -781,20 +781,20 @@ fn header_actions(
             }
             #[cfg(any(target_arch = "wasm32", target_os = "android", target_os = "ios"))]
             if ui
-                .small_button("Import Local Plugin…")
-                .on_hover_text("Load a local .lua, .luau, .rbxm, or .rbxmx plugin file")
+                .small_button("导入本地插件…")
+                .on_hover_text("加载本地 .lua、.luau、.rbxm 或 .rbxmx 插件文件")
                 .clicked()
             {
                 m.ui.arm_local_import_watch(list);
                 m.ui.import_local_requested = true;
             }
             #[cfg(not(any(target_arch = "wasm32", target_os = "android", target_os = "ios")))]
-            if ui.small_button("Import from Studio…").clicked() {
+            if ui.small_button("从 Studio 导入…").clicked() {
                 m.ui.import_open = true;
             }
             if syncing {
                 ui.add(egui::Spinner::new().size(14.0))
-                    .on_hover_text("Syncing installed plugins…");
+                    .on_hover_text("正在同步已安装的插件…");
             } else if let Some(e) = &sync_err {
                 ui.label(RichText::new("⚠").color(theme::warn())).on_hover_text(e);
             }
@@ -849,7 +849,7 @@ fn card(ui: &mut egui::Ui, m: &mut PluginManager, client: Option<SharedClient>, 
             if p.kind == PluginKind::Installed {
                 ui.horizontal(|ui| {
                     let mut auto = p.auto_update;
-                    if ui.checkbox(&mut auto, RichText::new("Auto Update").small()).changed() {
+                    if ui.checkbox(&mut auto, RichText::new("自动更新").small()).changed() {
                         if let Some(a) = p.asset_id {
                             m.set_auto_update(client.clone(), a, auto);
                         }
@@ -860,7 +860,7 @@ fn card(ui: &mut egui::Ui, m: &mut PluginManager, client: Option<SharedClient>, 
                 });
             }
             if p.moderated {
-                ui.label(RichText::new("This plugin was moderated.").small().color(theme::error()));
+                ui.label(RichText::new("此插件已被内容审核处理。").small().color(theme::error()));
             }
             if !p.present && p.kind == PluginKind::Installed {
                 let t = if m.busy.contains(&p.id) { "Downloading…" } else { "Not downloaded yet (turn it on to download)" };
@@ -874,7 +874,7 @@ fn card(ui: &mut egui::Ui, m: &mut PluginManager, client: Option<SharedClient>, 
             ui.add_space(4.0);
             let dots = ui.add(egui::Button::new("···").min_size(Vec2::new(28.0, 28.0)));
             egui::Popup::menu(&dots).show(|ui| {
-                if ui.button("Details").clicked() {
+                if ui.button("详情").clicked() {
                     match p.asset_id {
                         Some(a) => ui.ctx().open_url(egui::OpenUrl::new_tab(format!("https://create.roblox.com/store/asset/{a}"))),
                         None => m.ui.details = Some(p.id.clone()),
@@ -883,7 +883,7 @@ fn card(ui: &mut egui::Ui, m: &mut PluginManager, client: Option<SharedClient>, 
                 }
                 match (p.kind, p.asset_id) {
                     (PluginKind::Installed, Some(a)) => {
-                        if ui.button("Uninstall").clicked() {
+                        if ui.button("卸载").clicked() {
                             m.ui.confirm_remove = Some(a);
                             ui.close();
                         }
@@ -891,7 +891,7 @@ fn card(ui: &mut egui::Ui, m: &mut PluginManager, client: Option<SharedClient>, 
                     _ => {
                         #[cfg(target_arch = "wasm32")]
                         {
-                            if ui.button("Download").clicked() {
+                            if ui.button("下载").clicked() {
                                 if let Some(bytes) = super::web_fs::read(&p.path) {
                                     let filename = p
                                         .path
@@ -902,18 +902,18 @@ fn card(ui: &mut egui::Ui, m: &mut PluginManager, client: Option<SharedClient>, 
                                 }
                                 ui.close();
                             }
-                            if ui.button("Remove").clicked() {
+                            if ui.button("移除").clicked() {
                                 m.remove_local(&p.id);
                                 ui.close();
                             }
                         }
                         #[cfg(any(target_os = "android", target_os = "ios"))]
-                        if ui.button("Remove").clicked() {
+                        if ui.button("移除").clicked() {
                             m.remove_local(&p.id);
                             ui.close();
                         }
                         #[cfg(not(any(target_arch = "wasm32", target_os = "android", target_os = "ios")))]
-                        if ui.button("Show in Plugins Folder").clicked() {
+                        if ui.button("在插件文件夹中显示").clicked() {
                             open_plugins_folder(m);
                             ui.close();
                         }
@@ -934,7 +934,7 @@ fn card(ui: &mut egui::Ui, m: &mut PluginManager, client: Option<SharedClient>, 
                         m.update(client.clone(), p.asset_id.unwrap());
                     }
                     if let Some(u) = &p.updated {
-                        ui.label(RichText::new(format!("Updated: {}", date(u))).size(10.0));
+                        ui.label(RichText::new(format!("更新时间：{}", date(u))).size(10.0));
                     }
                 });
             }
@@ -944,28 +944,28 @@ fn card(ui: &mut egui::Ui, m: &mut PluginManager, client: Option<SharedClient>, 
     ui.separator();
 }
 
-/// Studio's permission line: "No Permissions Requested", or
+/// Studio's permission line: "未请求任何权限", or
 /// "HTTP Requests ✓N | Script Injection Allowed | ✎".
 fn perm_summary(ui: &mut egui::Ui, m: &mut PluginManager, p: &PluginSource) {
     let perms = permissions::global().lock().ok().and_then(|g| g.plugins.get(&p.id).cloned()).unwrap_or_default();
     ui.horizontal(|ui| {
         ui.spacing_mut().item_spacing.x = 6.0;
         if perms.script_injection.is_none() && perms.http.is_empty() {
-            ui.label(RichText::new("No Permissions Requested").small());
+            ui.label(RichText::new("未请求任何权限").small());
             return;
         }
         if !perms.http.is_empty() {
             let ok = perms.http.values().filter(|v| **v).count();
-            ui.label(RichText::new("HTTP Requests").small());
+            ui.label(RichText::new("HTTP 请求").small());
             ui.label(rustudio_engine::ti::text("check", 12.0));
             ui.label(RichText::new(ok.to_string()).small());
             ui.label(RichText::new("|").small().color(theme::text_dim()));
         }
         if let Some(si) = perms.script_injection {
-            ui.label(RichText::new(if si { "Script Injection Allowed" } else { "Script Injection Denied" }).small());
+            ui.label(RichText::new(if si { "允许脚本注入" } else { "禁止脚本注入" }).small());
             ui.label(RichText::new("|").small().color(theme::text_dim()));
         }
-        if ui.small_button(rustudio_engine::ti::text("pencil", 12.0)).on_hover_text("Edit permissions").clicked() {
+        if ui.small_button(rustudio_engine::ti::text("pencil", 12.0)).on_hover_text("编辑权限").clicked() {
             m.ui.perms_page = Some(p.id.clone());
         }
     });
@@ -986,10 +986,10 @@ fn perms_page(ui: &mut egui::Ui, m: &mut PluginManager, id: &str) {
     let Ok(mut g) = permissions::global().lock() else { return };
     let perms = g.plugins.get(id).cloned().unwrap_or_default();
     egui::Grid::new("perm-page").num_columns(2).spacing([40.0, 6.0]).show(ui, |ui| {
-        ui.label("HTTP Requests");
+        ui.label("HTTP 请求");
         ui.vertical(|ui| {
             if perms.http.is_empty() {
-                ui.label(RichText::new("None requested").small().color(theme::text_dim()));
+                ui.label(RichText::new("未请求").small().color(theme::text_dim()));
             }
             for (d, allowed) in &perms.http {
                 let mut on = *allowed;
@@ -1005,7 +1005,7 @@ fn perms_page(ui: &mut egui::Ui, m: &mut PluginManager, id: &str) {
             );
         });
         ui.end_row();
-        ui.label("Script Injection");
+        ui.label("脚本注入");
         let on = perms.script_injection.unwrap_or(false);
         if switch(ui, on, true).clicked() {
             g.set_script_injection(id, !on);
@@ -1019,15 +1019,15 @@ fn find_page(ui: &mut egui::Ui, m: &mut PluginManager, client: Option<SharedClie
         if ui.button("‹ Back").clicked() {
             m.ui.find = false;
         }
-        ui.label(RichText::new("Find Plugins").strong());
+        ui.label(RichText::new("查找插件").strong());
     });
     ui.horizontal(|ui| {
-        let r = ui.add(egui::TextEdit::singleline(&mut m.ui.query).hint_text("Search the Creator Store").desired_width(260.0));
+        let r = ui.add(egui::TextEdit::singleline(&mut m.ui.query).hint_text("搜索创作者商店").desired_width(260.0));
         if r.gained_focus() {
             crate::android_bridge::show_keyboard_now();
         }
         let enter = (r.lost_focus() || r.has_focus()) && ui.input(|i| i.key_pressed(egui::Key::Enter));
-        let go = ui.button("Search").clicked() || enter;
+        let go = ui.button("搜索").clicked() || enter;
         if go && !m.ui.query.trim().is_empty() {
             r.surrender_focus();
             crate::android_bridge::hide_keyboard_now();
@@ -1039,10 +1039,10 @@ fn find_page(ui: &mut egui::Ui, m: &mut PluginManager, client: Option<SharedClie
         }
     });
     ui.horizontal(|ui| {
-        ui.label(RichText::new("Install by asset id").small());
+        ui.label(RichText::new("通过资源 ID 安装").small());
         ui.add(egui::TextEdit::singleline(&mut m.ui.install_id).desired_width(140.0));
         let id = m.ui.install_id.trim().parse::<u64>().ok();
-        if ui.add_enabled(id.is_some() && client.is_some(), egui::Button::new("Install")).clicked() {
+        if ui.add_enabled(id.is_some() && client.is_some(), egui::Button::new("安装")).clicked() {
             m.install(client.clone(), id.unwrap());
         }
     });
@@ -1068,14 +1068,14 @@ fn find_page(ui: &mut egui::Ui, m: &mut PluginManager, client: Option<SharedClie
                 ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
                     let id = super::cloud_id(h.id);
                     if installed.contains(&h.id) {
-                        ui.label(RichText::new("Installed").small().color(theme::text_dim()));
+                        ui.label(RichText::new("已安装").small().color(theme::text_dim()));
                     } else if m.busy.contains(&id) {
                         ui.spinner();
                     } else if h.is_free {
-                        if ui.button("Install").clicked() {
+                        if ui.button("安装").clicked() {
                             m.install(client.clone(), h.id);
                         }
-                    } else if ui.button("Buy…").on_hover_text("Paid plugins are bought on the Creator Store website").clicked() {
+                    } else if ui.button("购买…").on_hover_text("付费插件需在创作者商店网站购买").clicked() {
                         ui.ctx().open_url(egui::OpenUrl::new_tab(format!("https://create.roblox.com/store/asset/{}", h.id)));
                     }
                     if let Some(e) = m.errors.get(&id) {
@@ -1118,7 +1118,7 @@ fn details_window(ctx: &egui::Context, m: &mut PluginManager) {
             row("Id", p.id.clone());
             row("Kind", p.kind_label().into());
             if let Some(c) = &p.creator {
-                row("Creator", c.clone());
+                row("创建者", c.clone());
             }
             if let Some(v) = p.version {
                 row("Version", v.to_string());
@@ -1149,11 +1149,11 @@ fn remove_confirm(ctx: &egui::Context, m: &mut PluginManager, client: Option<Sha
         ui.label(format!("Uninstall {name}?"));
         ui.label(RichText::new("Your Roblox inventory keeps ownership; install it again anytime from Find Plugins.").small().color(theme::text_dim()));
         ui.horizontal(|ui| {
-            if ui.button("Uninstall").clicked() {
+            if ui.button("卸载").clicked() {
                 m.remove(client, a);
                 m.ui.confirm_remove = None;
             }
-            if ui.button("Cancel").clicked() {
+            if ui.button("取消").clicked() {
                 m.ui.confirm_remove = None;
             }
         });
@@ -1187,7 +1187,7 @@ fn import_window(ctx: &egui::Context, m: &mut PluginManager) {
         ui.separator();
         let found = super::import::detect();
         if found.is_empty() {
-            ui.label(RichText::new("No Studio install found.").color(theme::text_dim()));
+            ui.label(RichText::new("未找到 Studio 安装记录。").color(theme::text_dim()));
         }
         for s in &found {
             let plan = super::import::plan(s, m.store.user_id);
@@ -1232,12 +1232,12 @@ fn prompts(ctx: &egui::Context) {
         ui.label(text);
         ui.label(RichText::new("You can change this later in Plugins > Manage Plugins.").small().color(theme::text_dim()));
         ui.horizontal(|ui| {
-            if ui.button("Allow").clicked() {
+            if ui.button("允许").clicked() {
                 if let Ok(mut g) = permissions::global().lock() {
                     g.answer(&p, true);
                 }
             }
-            if ui.button("Deny").clicked() {
+            if ui.button("拒绝").clicked() {
                 if let Ok(mut g) = permissions::global().lock() {
                     g.answer(&p, false);
                 }
@@ -1252,20 +1252,20 @@ fn publish_dialog(ctx: &egui::Context, m: &mut PluginManager, client: Option<Sha
     let mut send = None;
     egui::Window::new("Publish as Plugin").collapsible(false).resizable(false).anchor(egui::Align2::CENTER_CENTER, [0.0, 0.0]).show(ctx, |ui| {
         egui::Grid::new("publish-plugin").num_columns(2).show(ui, |ui| {
-            ui.label("Name");
+            ui.label("名称");
             ui.text_edit_singleline(&mut d.name);
             ui.end_row();
-            ui.label("Description");
+            ui.label("描述");
             ui.text_edit_multiline(&mut d.description);
             ui.end_row();
-            ui.label("Creator");
+            ui.label("创建者");
             ui.label(&d.creator);
             ui.end_row();
-            ui.label("Overwrite");
+            ui.label("覆盖");
             ui.add(egui::TextEdit::singleline(&mut d.overwrite).hint_text("asset id (empty: new plugin)"));
             ui.end_row();
         });
-        ui.label(RichText::new("The plugin is published private, not for sale.").small().color(theme::text_dim()));
+        ui.label(RichText::new("此插件以私有方式发布，不对外销售。").small().color(theme::text_dim()));
         if let Some(e) = &d.error {
             ui.label(RichText::new(e).color(theme::error()));
         }
@@ -1282,7 +1282,7 @@ fn publish_dialog(ctx: &egui::Context, m: &mut PluginManager, client: Option<Sha
             if busy {
                 ui.spinner();
             }
-            if ui.button("Cancel").clicked() {
+            if ui.button("取消").clicked() {
                 close = true;
             }
         });

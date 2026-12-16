@@ -272,7 +272,7 @@ const EDITOR_ACTIONS: &[BuiltinAction] = &[
     },
     BuiltinAction {
         id: "rename",
-        name: "Rename",
+        name: "重命名",
         description: "在资源管理器中重命名所选实例",
         default_shortcut: "F2",
         alt_defaults: &[],
@@ -302,7 +302,7 @@ const EDITOR_ACTIONS: &[BuiltinAction] = &[
     },
     BuiltinAction {
         id: "tilt_selection",
-        name: "Tilt Selection",
+        name: "倾斜所选对象",
         description: "将所选零件倾斜 90°",
         default_shortcut: "Ctrl+T",
         alt_defaults: &[],
@@ -332,7 +332,7 @@ const EDITOR_ACTIONS: &[BuiltinAction] = &[
     },
     BuiltinAction {
         id: "union",
-        name: "Union",
+        name: "合并",
         description: "将所选零件合并为 UnionOperation",
         default_shortcut: "Ctrl+Shift+G",
         alt_defaults: &[],
@@ -342,7 +342,7 @@ const EDITOR_ACTIONS: &[BuiltinAction] = &[
     },
     BuiltinAction {
         id: "intersect",
-        name: "Intersect",
+        name: "相交",
         description: "仅保留所选零件的重叠体积",
         default_shortcut: "Ctrl+Shift+I",
         alt_defaults: &[],
@@ -352,7 +352,7 @@ const EDITOR_ACTIONS: &[BuiltinAction] = &[
     },
     BuiltinAction {
         id: "negate",
-        name: "Negate",
+        name: "反向实体",
         description: "将所选零件取反为切割体（或取消取反）",
         default_shortcut: "Ctrl+Shift+N",
         alt_defaults: &[],
@@ -362,7 +362,7 @@ const EDITOR_ACTIONS: &[BuiltinAction] = &[
     },
     BuiltinAction {
         id: "separate",
-        name: "Separate",
+        name: "分离",
         description: "将所选并集或负零件分离回源零件",
         default_shortcut: "Ctrl+Shift+U",
         alt_defaults: &[],
@@ -1441,7 +1441,7 @@ impl Editor {
                                             if !r.shortcut.is_empty() {
                                                 if ui
                                                     .small_button("×")
-                                                    .on_hover_text("Unbind shortcut")
+                                                    .on_hover_text("取消快捷键绑定")
                                                     .clicked()
                                                 {
                                                     pending_clear = Some(r.target.clone());

@@ -155,9 +155,9 @@ impl Editor {
         let mut submit = false;
         let modal = egui::Modal::new(egui::Id::new("review_asset_permissions")).show(ctx, |ui| {
             ui.set_width((ctx.content_rect().width() - 48.0).clamp(230.0, 480.0));
-            ui.heading("Review Asset Permissions");
+            ui.heading("审核资源权限");
             ui.label(format!("Account {} · Experience {}", review.target.account, review.target.universe));
-            ui.label("Select assets to share with this experience. The list includes public assets. Only assets you manage can be shared.");
+            ui.label("选择要与此体验共享的资源。列表包含公开资源。只有你管理的资源才能共享。");
             ui.separator();
             let height = ui.spacing().interact_size.y;
             egui::ScrollArea::vertical()
@@ -178,8 +178,8 @@ impl Editor {
             ui.separator();
             ui.horizontal_wrapped(|ui| {
                 let count = review.selected.len();
-                submit = ui.add_enabled(count > 0, egui::Button::new(format!("Grant Access ({count})"))).clicked();
-                if ui.button("Cancel").clicked() {
+                submit = ui.add_enabled(count > 0, egui::Button::new(format!("授予访问权限（{count}）"))).clicked();
+                if ui.button("取消").clicked() {
                     ui.close();
                 }
             });

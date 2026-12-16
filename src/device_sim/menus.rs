@@ -304,7 +304,7 @@ fn section(ui: &mut egui::Ui, title: &str, body: impl FnOnce(&mut egui::Ui)) {
 /// doesn't simulate the network).
 fn lan_popover(ui: &mut egui::Ui) {
     ui.set_width((ui.ctx().content_rect().width() - 32.0).clamp(220.0, 290.0));
-    ui.label(RichText::new("Network simulation").size(14.0));
+    ui.label(RichText::new("网络模拟").size(14.0));
     ui.add_space(4.0);
     combo(ui, "Preset", "Current Device", &["Current Device"]);
     for side in ["Inbound", "Outbound"] {
@@ -317,9 +317,9 @@ fn lan_popover(ui: &mut egui::Ui) {
     ui.add_space(4.0);
     ui.horizontal(|ui| {
         ui.add_enabled_ui(false, |ui| {
-            let _ = ui.button("Apply");
-            let _ = ui.button("Save");
-            let _ = ui.button("Reset");
+            let _ = ui.button("应用");
+            let _ = ui.button("保存");
+            let _ = ui.button("重置");
         });
     });
 }
@@ -333,7 +333,7 @@ fn quality_popover(ui: &mut egui::Ui, sim: &DeviceSim) {
     ui.set_width((ui.ctx().content_rect().width() - 32.0).clamp(220.0, 290.0));
     let d = sim.current();
     let q = d.map_or("Automatic".to_string(), |d| d.quality.to_string());
-    ui.label(RichText::new("Performance simulation").size(14.0));
+    ui.label(RichText::new("性能模拟").size(14.0));
     ui.add_space(4.0);
     section(ui, "Graphics", |ui| {
         combo(ui, "Mode", if d.is_some() { "Selected device" } else { "Not simulated" }, &["Not simulated", "Selected device", "Manual"]);
@@ -350,7 +350,7 @@ fn quality_popover(ui: &mut egui::Ui, sim: &DeviceSim) {
 /// The touch controls' help (Studio's text).
 fn touch_popover(ui: &mut egui::Ui) {
     ui.set_width(230.0);
-    ui.label(RichText::new("While playtesting:").size(12.0));
-    ui.label(RichText::new("Pinch + rotate: LeftAlt + Drag").size(12.0).color(theme::text_dim()));
-    ui.label(RichText::new("Two-finger pan: LeftAlt + LeftShift + Drag").size(12.0).color(theme::text_dim()));
+    ui.label(RichText::new("测试运行时：").size(12.0));
+    ui.label(RichText::new("双指捏合并旋转：LeftAlt + 拖动").size(12.0).color(theme::text_dim()));
+    ui.label(RichText::new("双指平移：LeftAlt + LeftShift + 拖动").size(12.0).color(theme::text_dim()));
 }

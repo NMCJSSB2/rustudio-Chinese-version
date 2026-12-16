@@ -809,7 +809,7 @@ pub fn draw_find_bar(
                                 egui::TextEdit::singleline(&mut find.replace_with)
                                     .id(id_salt.with("replace_query"))
                                     .frame(egui::Frame::NONE)
-                                    .hint_text("Replace with…")
+                                    .hint_text("替换为…")
                                     .desired_width(146.0),
                             );
                         });
@@ -820,7 +820,7 @@ pub fn draw_find_bar(
                         act = FindAction::ReplaceCurrent;
                     }
                     if ui
-                        .add_enabled(!matches.is_empty(), egui::Button::new(egui::RichText::new("Replace All").size(11.5)).corner_radius(4.0))
+                        .add_enabled(!matches.is_empty(), egui::Button::new(egui::RichText::new("全部替换").size(11.5)).corner_radius(4.0))
                         .clicked()
                     {
                         act = FindAction::ReplaceAll;
@@ -1019,7 +1019,7 @@ pub fn draw_global_find_window(
                         egui::TextEdit::singleline(&mut state.query)
                             .id(egui::Id::new("script_global_find_input"))
                             .frame(egui::Frame::NONE)
-                            .hint_text("Search across all scripts…")
+                            .hint_text("搜索所有脚本…")
                             .desired_width(input_w - 16.0),
                     )
                 })
@@ -1106,7 +1106,7 @@ pub fn draw_global_find_window(
             ui.set_width((safe.width() - 40.0).clamp(220.0, 560.0));
             ui.set_height((safe.height() - 40.0).clamp(105.0, 400.0));
             ui.horizontal(|ui| {
-                ui.strong("Find in All Scripts");
+                ui.strong("在所有脚本中查找");
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                     if ui.button("Done").clicked() {
                         open = false;
@@ -1117,7 +1117,7 @@ pub fn draw_global_find_window(
         });
         open &= !response.should_close();
     } else {
-        egui::Window::new("Find in All Scripts")
+        egui::Window::new("在所有脚本中查找")
             .id(egui::Id::new("script_global_find"))
             .collapsible(false)
             .resizable(true)

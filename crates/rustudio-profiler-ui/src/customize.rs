@@ -116,7 +116,7 @@ pub(crate) fn show(w: &mut ProfilerWindow, ui: &mut Ui, top_right: Pos2, cap: &C
 }
 
 fn categories(w: &mut ProfilerWindow, ui: &mut Ui) {
-    section(ui, "Categories & colours", false);
+    section(ui, "类别与颜色", false);
     for cat in crate::legend_cats() {
         ui.horizontal(|ui| {
             let on = w.prefs.cat_visible(cat);
@@ -145,7 +145,7 @@ fn categories(w: &mut ProfilerWindow, ui: &mut Ui) {
 }
 
 fn threads(w: &mut ProfilerWindow, ui: &mut Ui, cap: &Capture) {
-    section(ui, "Threads (drag to reorder)", false);
+    section(ui, "线程（拖动以重新排序）", false);
     // every lane in the capture, in the window's order (hidden ones too)
     let mut names: Vec<String> = Vec::new();
     {
@@ -220,46 +220,46 @@ fn display(w: &mut ProfilerWindow, ui: &mut Ui, acts: &mut Vec<Act>) -> bool {
     section(ui, "Display", false);
     let mut cfg = w.cfg.clone();
     let budgets = [8.3f32, 11.1, 16.7, 33.3];
-    if let Some(i) = combo_row(ui, "Frame budget", "budget", format!("{:.1} ms", cfg.budget_ms), &budgets.iter().map(|b| format!("{b:.1} ms")).collect::<Vec<_>>()) {
+    if let Some(i) = combo_row(ui, "帧预算", "budget", format!("{:.1} ms", cfg.budget_ms), &budgets.iter().map(|b| format!("{b:.1} ms")).collect::<Vec<_>>()) {
         cfg.budget_ms = budgets[i];
     }
     let spikes = [16.7f32, 25.0, 33.0, 50.0, 100.0];
-    if let Some(i) = combo_row(ui, "Spike threshold", "spike", format!("{:.1} ms", cfg.spike_ms), &spikes.iter().map(|b| format!("{b:.1} ms")).collect::<Vec<_>>()) {
+    if let Some(i) = combo_row(ui, "尖峰阈值", "spike", format!("{:.1} ms", cfg.spike_ms), &spikes.iter().map(|b| format!("{b:.1} ms")).collect::<Vec<_>>()) {
         cfg.spike_ms = spikes[i];
     }
     let hist = [5.0f32, 10.0, 20.0, 30.0, 60.0];
     let fps = 60.0;
-    if let Some(i) = combo_row(ui, "History", "history", format!("{:.0} s · {:.0} frames", cfg.history_secs, cfg.history_secs * fps), &hist.iter().map(|h| format!("{h:.0} s · {:.0} frames", h * fps)).collect::<Vec<_>>()) {
+    if let Some(i) = combo_row(ui, "历史记录", "history", format!("{:.0} s · {:.0} frames", cfg.history_secs, cfg.history_secs * fps), &hist.iter().map(|h| format!("{h:.0} s · {:.0} frames", h * fps)).collect::<Vec<_>>()) {
         cfg.history_secs = hist[i];
     }
     let lens = [60u32, 120, 300, 600, 1200];
-    if let Some(i) = combo_row(ui, "Capture length", "caplen", format!("{} frames", w.prefs.capture_frames), &lens.iter().map(|l| format!("{l} frames")).collect::<Vec<_>>()) {
+    if let Some(i) = combo_row(ui, "捕获长度", "caplen", format!("{} frames", w.prefs.capture_frames), &lens.iter().map(|l| format!("{l} frames")).collect::<Vec<_>>()) {
         w.prefs.capture_frames = lens[i];
     }
-    if let Some(i) = combo_row(ui, "Units", "units", if cfg.instr_mode { "instr".into() } else { "ms".into() }, &["ms".into(), "instr".into()]) {
+    if let Some(i) = combo_row(ui, "单位", "units", if cfg.instr_mode { "instr".into() } else { "ms".into() }, &["ms".into(), "instr".into()]) {
         acts.push(Act::SetInstr(i == 1));
         cfg.instr_mode = i == 1;
     }
-    if let Some(i) = combo_row(ui, "Density", "density", if w.prefs.style.compact { "Compact".into() } else { "Comfortable".into() }, &["Comfortable".into(), "Compact".into()]) {
+    if let Some(i) = combo_row(ui, "显示密度", "density", if w.prefs.style.compact { "Compact".into() } else { "Comfortable".into() }, &["Comfortable".into(), "Compact".into()]) {
         w.prefs.style.compact = i == 1;
     }
-    if let Some(i) = combo_row(ui, "Timeline labels", "labels", w.prefs.labels.title().into(), &Labels::ALL.iter().map(|l| l.title().to_string()).collect::<Vec<_>>()) {
+    if let Some(i) = combo_row(ui, "时间轴标签", "labels", w.prefs.labels.title().into(), &Labels::ALL.iter().map(|l| l.title().to_string()).collect::<Vec<_>>()) {
         w.prefs.labels = Labels::ALL[i];
     }
-    if let Some(i) = combo_row(ui, "Tooltip detail", "tooltip", w.prefs.tooltip.title().into(), &TooltipDetail::ALL.iter().map(|l| l.title().to_string()).collect::<Vec<_>>()) {
+    if let Some(i) = combo_row(ui, "工具提示详细程度", "tooltip", w.prefs.tooltip.title().into(), &TooltipDetail::ALL.iter().map(|l| l.title().to_string()).collect::<Vec<_>>()) {
         w.prefs.tooltip = TooltipDetail::ALL[i];
     }
-    if let Some(i) = combo_row(ui, "GPU timing", "gputiming", if cfg.gpu_timing { "On".into() } else { "Off".into() }, &["On".into(), "Off".into()]) {
+    if let Some(i) = combo_row(ui, "GPU 计时", "gputiming", if cfg.gpu_timing { "On".into() } else { "Off".into() }, &["On".into(), "Off".into()]) {
         cfg.gpu_timing = i == 0;
     }
-    if let Some(i) = combo_row(ui, "Allocations", "alloc", if cfg.track_alloc { "Counted".into() } else { "Off".into() }, &["Counted".into(), "Off".into()]) {
+    if let Some(i) = combo_row(ui, "内存分配", "alloc", if cfg.track_alloc { "Counted".into() } else { "Off".into() }, &["Counted".into(), "Off".into()]) {
         cfg.track_alloc = i == 0;
     }
     if cfg != w.cfg && !matches!(acts.last(), Some(Act::SetInstr(_))) {
         acts.push(Act::Config(cfg));
     }
 
-    section(ui, "Presets", true);
+    section(ui, "预设", true);
     let current: Vec<Preset> = w.prefs.all_presets();
     ui.horizontal_wrapped(|ui| {
         ui.spacing_mut().item_spacing = Vec2::new(6.0, 6.0);
@@ -275,7 +275,7 @@ fn display(w: &mut ProfilerWindow, ui: &mut Ui, acts: &mut Vec<Act>) -> bool {
                 w.prefs.presets.retain(|x| x.name != p.name);
             }
         }
-        if button(ui, "+ Save current").on_hover_text("Saves the visible categories and lanes as a preset (right-click a preset to delete it)").clicked() {
+        if button(ui, "+ 保存当前设置").on_hover_text("Saves the visible categories and lanes as a preset (right-click a preset to delete it)").clicked() {
             let n = w.prefs.presets.len() + 1;
             w.prefs.presets.push(Preset { name: format!("Preset {n}"), hidden_cats: w.prefs.hidden_cats.clone(), hidden_lanes: w.prefs.hidden_lanes.clone() });
         }
@@ -283,7 +283,7 @@ fn display(w: &mut ProfilerWindow, ui: &mut Ui, acts: &mut Vec<Act>) -> bool {
     ui.add_space(14.0);
     let mut done = false;
     ui.horizontal(|ui| {
-        if button(ui, "Reset to defaults").clicked() {
+        if button(ui, "恢复默认值").clicked() {
             let keep_tab = w.prefs.tab;
             w.prefs = crate::prefs::Prefs { tab: keep_tab, ..Default::default() };
             acts.push(Act::Config(rustudio_core::profiler::Config::default()));

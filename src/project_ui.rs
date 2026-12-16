@@ -346,7 +346,7 @@ impl Editor {
         // Name & Location card
         card(ui, |ui| {
             ui.spacing_mut().item_spacing.y = 8.0;
-            ui.label(RichText::new("Project Name").size(11.5).strong().color(theme::text_dim()));
+            ui.label(RichText::new("项目名称").size(11.5).strong().color(theme::text_dim()));
             ui.add(
                 egui::TextEdit::singleline(&mut d.opts.name)
                     .desired_width(f32::INFINITY)
@@ -652,7 +652,7 @@ impl Editor {
             ui.spacing_mut().item_spacing.y = 8.0;
 
             ui.horizontal(|ui| {
-                ui.label(RichText::new("New scripts").size(12.5).color(theme::text()));
+                ui.label(RichText::new("新建脚本").size(12.5).color(theme::text()));
                 ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
                     egui::ComboBox::from_id_salt("ps_lua")
                         .width(136.0)
@@ -670,7 +670,7 @@ impl Editor {
             });
 
             ui.horizontal(|ui| {
-                ui.label(RichText::new("Line endings").size(12.5).color(theme::text()));
+                ui.label(RichText::new("换行符").size(12.5).color(theme::text()));
                 ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
                     egui::ComboBox::from_id_salt("ps_le")
                         .width(136.0)
@@ -779,7 +779,7 @@ impl Editor {
         // Sync rules card (responsive card-per-rule layout — works cleanly in narrow panels!)
         card(ui, |ui| {
             ui.horizontal(|ui| {
-                ui.label(RichText::new("Sync Rules").size(12.5).strong().color(theme::text()));
+                ui.label(RichText::new("同步规则").size(12.5).strong().color(theme::text()));
                 ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
                     if secondary_btn(ui, "+ Add rule").clicked() {
                         c.rules.push(SyncRule {
@@ -839,7 +839,7 @@ impl Editor {
                                             egui::Button::new(ti::text("x", 12.0))
                                                 .frame(false),
                                         )
-                                        .on_hover_text("Remove rule")
+                                        .on_hover_text("移除规则")
                                         .clicked()
                                     {
                                         remove = Some(i);
@@ -886,7 +886,7 @@ impl Editor {
                                     .add(
                                         egui::TextEdit::singleline(&mut child)
                                             .desired_width(f32::INFINITY)
-                                            .hint_text("Init file"),
+                                            .hint_text("初始化文件"),
                                     )
                                     .changed()
                                 {

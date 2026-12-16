@@ -19,11 +19,11 @@ impl TabId {
     pub const ALL: [TabId; 5] = [TabId::Timeline, TabId::Table, TabId::Counters, TabId::Gpu, TabId::Scripts];
     pub fn title(self) -> &'static str {
         match self {
-            TabId::Timeline => "Timeline",
-            TabId::Table => "Table",
-            TabId::Counters => "Counters",
+            TabId::Timeline => "时间轴",
+            TabId::Table => "表格",
+            TabId::Counters => "计数器",
             TabId::Gpu => "GPU",
-            TabId::Scripts => "Scripts",
+            TabId::Scripts => "脚本",
         }
     }
 }
@@ -39,9 +39,9 @@ impl Labels {
     pub const ALL: [Labels; 3] = [Labels::WhenTheyFit, Labels::Always, Labels::Never];
     pub fn title(self) -> &'static str {
         match self {
-            Labels::WhenTheyFit => "When they fit",
-            Labels::Always => "Always",
-            Labels::Never => "Never",
+            Labels::WhenTheyFit => "空间足够时",
+            Labels::Always => "始终",
+            Labels::Never => "从不",
         }
     }
 }
@@ -58,7 +58,7 @@ impl TooltipDetail {
     pub fn title(self) -> &'static str {
         match self {
             TooltipDetail::Full => "Full",
-            TooltipDetail::Short => "Short",
+            TooltipDetail::Short => "简短",
             TooltipDetail::Off => "Off",
         }
     }
@@ -148,10 +148,10 @@ impl Prefs {
     pub fn all_presets(&self) -> Vec<Preset> {
         let only = |keep: &[Cat]| Cat::ALL.iter().copied().filter(|c| !keep.contains(c) && *c != Cat::Frame && *c != Cat::Wait).collect();
         let mut v = vec![
-            Preset { name: "Everything".into(), hidden_cats: vec![], hidden_lanes: vec![] },
-            Preset { name: "Scripts only".into(), hidden_cats: only(&[Cat::Script]), hidden_lanes: vec![] },
-            Preset { name: "Rendering".into(), hidden_cats: only(&[Cat::Render, Cat::Gpu, Cat::Ui, Cat::Gui]), hidden_lanes: vec![] },
-            Preset { name: "Physics".into(), hidden_cats: only(&[Cat::Physics, Cat::Animation]), hidden_lanes: vec![] },
+            Preset { name: "全部".into(), hidden_cats: vec![], hidden_lanes: vec![] },
+            Preset { name: "仅脚本".into(), hidden_cats: only(&[Cat::Script]), hidden_lanes: vec![] },
+            Preset { name: "渲染".into(), hidden_cats: only(&[Cat::Render, Cat::Gpu, Cat::Ui, Cat::Gui]), hidden_lanes: vec![] },
+            Preset { name: "物理".into(), hidden_cats: only(&[Cat::Physics, Cat::Animation]), hidden_lanes: vec![] },
         ];
         v.extend(self.presets.iter().cloned());
         v

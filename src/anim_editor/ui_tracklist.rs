@@ -394,7 +394,7 @@ pub fn show_mode_toolbar(
                     });
                     ui.separator();
                 }
-                ui.weak("Rotation pivot");
+                ui.weak("旋转枢轴");
                 ui.add_enabled_ui(!state.ik.enabled, |ui| {
                     for (value, name, help) in choices {
                         if ui.selectable_value(mode, value, name).on_hover_text(help).clicked() {
@@ -402,9 +402,9 @@ pub fn show_mode_toolbar(
                         }
                     }
                 });
-                if state.ik.enabled { ui.weak("Turn off IK to rotate a group."); }
+                if state.ik.enabled { ui.weak("关闭 IK 后才能旋转组。"); }
             });
-            response.on_hover_text("Rotation pivot for selected joints");
+            response.on_hover_text("所选关节的旋转枢轴");
             x = r.right() + 4.;
         }
     }
@@ -544,7 +544,7 @@ fn draw_events_header_row(
             ui.id().with("add_event_at_playhead"),
             Sense::click(),
         )
-        .on_hover_text("Add Animation Event at Playhead");
+        .on_hover_text("在播放头位置添加动画事件");
     if resp.hovered() {
         painter.rect_filled(add_rect, CornerRadius::same(2), theme.scrollbar_hover);
     }
@@ -599,7 +599,7 @@ fn draw_summary_header_row(
     );
     let resp = ui
         .interact(add_rect, ui.id().with("add_track_btn"), Sense::click())
-        .on_hover_text("Add Track");
+        .on_hover_text("添加轨道");
     if resp.hovered() {
         painter.rect_filled(add_rect, CornerRadius::same(2), theme.scrollbar_hover);
     }
@@ -614,7 +614,7 @@ fn draw_summary_header_row(
             let unused_facs = state.unused_facs.clone();
 
             if !unused_body.is_empty() {
-                if ui.button("Add All Body").clicked() {
+                if ui.button("添加全部身体轨道").clicked() {
                     for name in &unused_body {
                         add_track_to_state(state, "Root", name, TrackType::CFrame);
                     }
@@ -639,7 +639,7 @@ fn draw_summary_header_row(
                 if !unused_body.is_empty() {
                     ui.separator();
                 }
-                if ui.button("Add All Face").clicked() {
+                if ui.button("添加全部面部轨道").clicked() {
                     for name in &unused_facs {
                         add_track_to_state(state, "Root", name, TrackType::Facs);
                     }
@@ -661,7 +661,7 @@ fn draw_summary_header_row(
             }
 
             if unused_body.is_empty() && unused_facs.is_empty() {
-                ui.label("No unused tracks available");
+                ui.label("没有可用的未使用轨道");
             }
         });
 
@@ -795,7 +795,7 @@ fn draw_track_row(
     // Per-track `...` context button
     let ctx_resp = ui
         .interact(ctx_btn_rect, row_id.with("ctx_btn"), Sense::click())
-        .on_hover_text("Track Actions");
+        .on_hover_text("轨道操作");
     if ctx_resp.hovered() {
         ui.painter()
             .rect_filled(ctx_btn_rect, CornerRadius::same(2), theme.scrollbar_hover);
@@ -843,7 +843,7 @@ fn show_track_context_menu_items(
     state: &mut EditorState,
 ) -> bool {
     let mut changed = false;
-    if ui.button("Add Keyframe at Playhead").clicked() {
+    if ui.button("在播放头位置添加关键帧").clicked() {
         crate::anim_editor::ops::add_keyframe_at_playhead(state, &row.instance, &row.path);
         changed = true;
         ui.close();
@@ -863,7 +863,7 @@ fn show_track_context_menu_items(
             .and_then(Track::get_rotation_type);
 
         if current_rot_type == Some(TrackType::EulerAngles) {
-            if ui.button("Convert to Quaternion").clicked() {
+            if ui.button("转换为四元数").clicked() {
                 crate::anim_editor::ops::convert_track_rotation(
                     state,
                     &row.instance,
@@ -873,7 +873,7 @@ fn show_track_context_menu_items(
                 changed = true;
                 ui.close();
             }
-            ui.menu_button("Rotation Order", |ui| {
+            ui.menu_button("旋转顺序", |ui| {
                 let cur_order = row.euler_angles_order.unwrap_or(RotationOrder::XYZ);
                 for &order in EULER_ANGLES_ORDER {
                     if ui
@@ -892,7 +892,7 @@ fn show_track_context_menu_items(
                 }
             });
         } else if current_rot_type == Some(TrackType::Quaternion) {
-            if ui.button("Convert to Euler Angles").clicked() {
+            if ui.button("转换为欧拉角").clicked() {
                 crate::anim_editor::ops::convert_track_rotation(
                     state,
                     &row.instance,
@@ -907,13 +907,13 @@ fn show_track_context_menu_items(
 
     ui.separator();
 
-    if ui.button("Clear Track").clicked() {
+    if ui.button("清空轨道").clicked() {
         crate::anim_editor::ops::clear_track(state, &row.instance, &row.path);
         changed = true;
         ui.close();
     }
 
-    if row.path.len() == 1 && ui.button("Delete Track").clicked() {
+    if row.path.len() == 1 && ui.button("删除轨道").clicked() {
         let track_name = row.path[0].clone();
         crate::anim_editor::ops::delete_track(state, &row.instance, &track_name);
         changed = true;

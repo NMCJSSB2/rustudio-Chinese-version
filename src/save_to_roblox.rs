@@ -481,7 +481,7 @@ impl SaveToRobloxDialog {
                             ui.label(RichText::new(&uri).monospace().small().color(dimmed));
                             if *copied {
                                 ui.add_space(4.0);
-                                ui.label(RichText::new("Copied to clipboard").small().color(success_col));
+                                ui.label(RichText::new("已复制到剪贴板").small().color(success_col));
                             }
                         });
                     egui::Frame::NONE
@@ -647,7 +647,7 @@ impl SaveToRobloxDialog {
                                                 .char_limit(1000)
                                                 .desired_rows(3)
                                                 .desired_width(field_w)
-                                                .hint_text("Optional description"),
+                                                .hint_text("可选描述"),
                                         );
                                         ui.end_row();
 
@@ -694,11 +694,11 @@ impl SaveToRobloxDialog {
                                     ui.separator();
                                     ui.add_space(8.0);
                                     ui.horizontal(|ui| {
-                                        ui.label(RichText::new("Target Asset ID").color(text_col));
+                                        ui.label(RichText::new("目标资源 ID").color(text_col));
                                         ui.add(
                                             egui::TextEdit::singleline(&mut self.existing_asset_id_text)
                                                 .desired_width((inner_w - 205.0).max(110.0))
-                                                .hint_text("123456789 or rbxassetid://…"),
+                                                .hint_text("123456789 或 rbxassetid://…"),
                                         );
                                         if self.signed_in
                                             && !self.loading_existing
@@ -712,7 +712,7 @@ impl SaveToRobloxDialog {
                                     ui.add(
                                         egui::TextEdit::singleline(&mut self.existing_filter)
                                             .desired_width(inner_w)
-                                            .hint_text(format!("Filter existing {}…", self.kind.plural_lower())),
+                                            .hint_text(format!("筛选现有 {}…", self.kind.plural_lower())),
                                     );
                                     ui.add_space(6.0);
 

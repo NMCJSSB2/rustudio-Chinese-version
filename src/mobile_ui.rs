@@ -9729,7 +9729,7 @@ impl Editor {
                                         .corner_radius(10.0)
                                         .inner_margin(Margin::same(8))
                                         .show(ui, |ui| {
-                                            ui.label(RichText::new(format!("Verified Safe: \"{}\"", prev.layout.name)).strong().color(Color32::WHITE));
+                                            ui.label(RichText::new(format!("已验证安全：\"{}\"", prev.layout.name)).strong().color(Color32::WHITE));
                                             ui.label(RichText::new(format!(
                                                 "{} 个工具栏 · {} 个自定义下拉菜单 · {} 个操作",
                                                 prev.bar_count, prev.dropdown_count, prev.action_count

@@ -376,20 +376,20 @@ pub fn show_edit_events_dialog(ctx: &egui::Context, state: &mut EditorState, the
                 ui.vertical(|ui| {
                     ui.set_width(width-80.);
                     ui.spacing_mut().item_spacing.y=2.;
-                    ui.label(RichText::new("Animation events").strong().size(17.));
+                    ui.label(RichText::new("动画事件").strong().size(17.));
                     let seconds = tick as f32 / super::constants::TICK_FREQUENCY as f32;
                     let frame = (seconds * state.frame_rate as f32).round() as i32;
                     ui.add(egui::Label::new(RichText::new(format!("{}   /   Frame {frame}   /   {seconds:.2} s", state.rig_cache.root_name)).size(12.).weak()).truncate().halign(Align::Min));
                 });
-                if form::icon_button(ui,"x","Close without saving").clicked(){close_dialog=true;}
+                if form::icon_button(ui,"x","不保存并关闭").clicked(){close_dialog=true;}
             });
             ui.add_space(4.);
             ScrollArea::vertical().max_height(height).auto_shrink([false,true]).show(ui, |ui| {
                 if row_names.is_empty() {
                     form::card(ui).show(ui, |ui|{
                         ui.set_width(width-26.);
-                        ui.label(RichText::new("No events at this frame").strong());
-                        ui.weak("Add an event to mark this moment in the clip.");
+                        ui.label(RichText::new("此帧没有事件").strong());
+                        ui.weak("添加事件以标记动画片段中的这一时刻。");
                     });
                 }
                 for name in &row_names {
@@ -400,9 +400,9 @@ pub fn show_edit_events_dialog(ctx: &egui::Context, state: &mut EditorState, the
                         ui.horizontal(|ui| {
                             ui.allocate_ui_with_layout(Vec2::new(field,16.),Layout::left_to_right(Align::Center),|ui|{
                                 ui.set_min_width(field);
-                                ui.label(RichText::new("Event name").size(12.).weak());
+                                ui.label(RichText::new("事件名称").size(12.).weak());
                             });
-                            ui.label(RichText::new("Parameter").size(12.).weak());
+                            ui.label(RichText::new("参数").size(12.).weak());
                         });
                         let is_editing = dialog
                             .editing_event_name
@@ -420,7 +420,7 @@ pub fn show_edit_events_dialog(ctx: &egui::Context, state: &mut EditorState, the
                                             Vec2::new(field, 28.0),
                                             TextEdit::singleline(&mut dialog.editing_name_buffer)
                                                 .id(te_id)
-                                                .margin(egui::Margin::symmetric(8,4)).vertical_align(Align::Center).hint_text("Event Name"),
+                                                .margin(egui::Margin::symmetric(8,4)).vertical_align(Align::Center).hint_text("事件名称"),
                                         );
                                         if !resp.has_focus() && !resp.lost_focus() {
                                             resp.request_focus();
@@ -451,7 +451,7 @@ pub fn show_edit_events_dialog(ctx: &egui::Context, state: &mut EditorState, the
                                             name.as_str()
                                         };
                                         let (r,label_resp) = ui.allocate_exact_size(Vec2::new(field,28.),egui::Sense::click());
-                                        let label_resp=label_resp.on_hover_text("Click to rename event");
+                                        let label_resp=label_resp.on_hover_text("点击重命名事件");
                                         let visuals=ui.style().interact(&label_resp);
                                         ui.painter().rect(r,5,ui.visuals().extreme_bg_color,visuals.bg_stroke,egui::StrokeKind::Inside);
                                         ui.painter_at(r.shrink(4.)).text(r.left_center()+Vec2::new(8.,0.),egui::Align2::LEFT_CENTER,display,egui::FontId::proportional(13.),theme.text);
@@ -479,7 +479,7 @@ pub fn show_edit_events_dialog(ctx: &egui::Context, state: &mut EditorState, the
                                     let resp = ui.add_sized(
                                         Vec2::new(field, 28.0),
                                         TextEdit::singleline(&mut param_val)
-                                            .margin(egui::Margin::symmetric(8,4)).vertical_align(Align::Center).hint_text("Optional"),
+                                            .margin(egui::Margin::symmetric(8,4)).vertical_align(Align::Center).hint_text("选填"),
                                     );
                                     if resp.changed() {
                                         dialog
@@ -493,19 +493,19 @@ pub fn show_edit_events_dialog(ctx: &egui::Context, state: &mut EditorState, the
                                 ui.spacing_mut().interact_size.x = 24.;
                                     // Context menu button ('⋯') matching EditEventMenu.
                                     ui.menu_button("⋯", |ui| {
-                                        if ui.button("Edit Event Name").clicked() {
+                                        if ui.button("编辑事件名称").clicked() {
                                             dialog.editing_event_name = Some(name.clone());
                                             dialog.editing_name_buffer = name.clone();
                                             ui.close();
                                         }
-                                        if ui.button("Delete All Same Events").clicked() {
+                                        if ui.button("删除所有同名事件").clicked() {
                                             dialog.delete_all_prompt = Some(name.clone());
                                             ui.close();
                                         }
                                     });
 
                             });
-                            if form::icon_button(ui,"trash","Remove event from this frame").clicked(){pending_delete_at_tick=Some(name.clone());}
+                            if form::icon_button(ui,"trash","从此帧移除事件").clicked(){pending_delete_at_tick=Some(name.clone());}
                         });
 
                         // Autocomplete suggestions (FilteringTextBox, max 3 items from unused_events).
@@ -572,7 +572,7 @@ pub fn show_edit_events_dialog(ctx: &egui::Context, state: &mut EditorState, the
                         );
                         ui.add_space(6.0);
                         ui.horizontal(|ui| {
-                            if ui.button("Change This").clicked() {
+                            if ui.button("修改此项").clicked() {
                                 if let Some(p) = &mut state.event_preview {
                                     p.rename(&old_name, &new_name, false);
                                 }
@@ -603,7 +603,7 @@ pub fn show_edit_events_dialog(ctx: &egui::Context, state: &mut EditorState, the
                                 );
                                 dialog.rename_all_prompt = None;
                             }
-                            if ui.button("Cancel").clicked() {
+                            if ui.button("取消").clicked() {
                                 dialog.rename_all_prompt = None;
                             }
                         });
@@ -653,7 +653,7 @@ pub fn show_edit_events_dialog(ctx: &egui::Context, state: &mut EditorState, the
             }
             ui.separator();
             let conflict = state.event_preview.as_ref().is_some_and(|p| p.link.conflict);
-            if conflict {ui.label("Script changed. Cancel and reopen to refresh.");}
+            if conflict {ui.label("脚本已更改。请取消并重新打开以刷新。");}
             ui.horizontal(|ui| {
                 ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
                     ui.add_enabled_ui(!conflict, |ui| {
@@ -665,7 +665,7 @@ pub fn show_edit_events_dialog(ctx: &egui::Context, state: &mut EditorState, the
                             }
                         }
                     });
-                    if ui.add_sized([84.,30.],egui::Button::new("Cancel")).clicked(){close_dialog=true;}
+                    if ui.add_sized([84.,30.],egui::Button::new("取消")).clicked(){close_dialog=true;}
                 });
             });
         });

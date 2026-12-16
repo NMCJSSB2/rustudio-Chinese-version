@@ -599,7 +599,7 @@ pub fn show_timeline_header(
             .input(|i| i.pointer.interact_pos())
             .map(|p| nearest_frame(metrics.x_to_tick(p.x), fps))
             .unwrap_or(state.playback.playhead);
-        if ui.button("Rename Keyframe...").clicked() {
+        if ui.button("重命名关键帧…").clicked() {
             let existing = state
                 .animation_data
                 .as_ref()

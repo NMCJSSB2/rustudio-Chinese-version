@@ -81,10 +81,10 @@ pub fn window(ctx: &egui::Context, dpi: &mut f32) -> Outcome {
             let _ = (lo, hi);
             ui.add_space(8.0);
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                if ui.button("Cancel").clicked() {
+                if ui.button("取消").clicked() {
                     out = Outcome::Cancel;
                 }
-                if ui.button("Accept").clicked() {
+                if ui.button("接受").clicked() {
                     out = Outcome::Accept(*dpi);
                 }
             });

@@ -374,11 +374,11 @@ impl Editor {
         } else {
             ui.horizontal(|ui| {
                 ui.add_space(4.0);
-                if icon_button(ui, "menu-2", 24.0, self.toolbox.ui.hamburger, "Categories").clicked() {
+                if icon_button(ui, "menu-2", 24.0, self.toolbox.ui.hamburger, "类别").clicked() {
                     self.toolbox.ui.hamburger = !self.toolbox.ui.hamburger;
                     ham_clicked = true;
                 }
-                ui.label(egui::RichText::new("Creator Store").font(bold(14.0)).color(theme::text()));
+                ui.label(egui::RichText::new("创作者商店").font(bold(14.0)).color(theme::text()));
             })
             .response
             .rect
@@ -408,7 +408,7 @@ impl Editor {
                 let text_r = Rect::from_min_max(Pos2::new(r.min.x + 26.0, r.min.y + 2.0), Pos2::new(r.max.x - 26.0, r.max.y - 2.0));
                 let te = egui::TextEdit::singleline(&mut self.toolbox.st.query)
                     .id(search_edit_id)
-                    .hint_text("Search")
+                    .hint_text("搜索")
                     .frame(egui::Frame::NONE)
                     .desired_width(text_r.width())
                     .vertical_align(egui::Align::Center);
@@ -457,7 +457,7 @@ impl Editor {
                 }
                 let cur_kind = self.toolbox.current_cat().and_then(|c| categories::find(&c)).map(|c| c.kind).unwrap_or(Kind::Model);
                 let active = self.toolbox.st.filters.active_for(cur_kind);
-                let fb = icon_button(ui, "adjustments-horizontal", 28.0, self.toolbox.ui.filters_open, "Filters");
+                let fb = icon_button(ui, "adjustments-horizontal", 28.0, self.toolbox.ui.filters_open, "筛选条件");
                 if active {
                     ui.painter().circle_filled(fb.rect.right_top() + Vec2::new(-4.0, 4.0), 3.5, theme::accent());
                 }
@@ -646,7 +646,7 @@ impl Editor {
     fn store_home(&mut self, ui: &mut egui::Ui, cmds: &mut Vec<Cmd>) {
         self.scroll_view(ui, |ed, ui, _vp| {
             ui.add_space(4.0);
-            ui.label(egui::RichText::new("Categories").font(bold(14.0)).color(theme::text()));
+            ui.label(egui::RichText::new("类别").font(bold(14.0)).color(theme::text()));
             let w = ui.available_width() - PAD;
             let (n, cw) = tile_cols(w);
             ed.toolbox.ui.layout.tile_cols = n;
@@ -888,7 +888,7 @@ impl Editor {
                 }
                 if open == Some("price") {
                     popup_below(ui, &p, "tbprice", |ui| {
-                        ui.label(egui::RichText::new("Price").font(bold(13.0)).color(theme::text()));
+                        ui.label(egui::RichText::new("价格").font(bold(13.0)).color(theme::text()));
                         price_editor(ui, &mut self.toolbox.st.filters);
                     });
                 }
@@ -949,13 +949,13 @@ impl Editor {
                 }
                 if open == Some("price") {
                     popup_below(ui, &p, "tbprice", |ui| {
-                        ui.label(egui::RichText::new("Price").font(bold(13.0)).color(theme::text()));
+                        ui.label(egui::RichText::new("价格").font(bold(13.0)).color(theme::text()));
                         price_editor(ui, &mut self.toolbox.st.filters);
                     });
                 }
                 if matches!(kind, Kind::Model | Kind::Package) {
                     let n = self.toolbox.st.filters.contains.len();
-                    let p = pill(ui, &if n == 0 { "Contains".to_string() } else { format!("包含 ({n})") }, open == Some("contains"), true);
+                    let p = pill(ui, &if n == 0 { "包含".to_string() } else { format!("包含 ({n})") }, open == Some("contains"), true);
                     if p.clicked() {
                         open = if open == Some("contains") { None } else { Some("contains") };
                     }
@@ -1326,14 +1326,14 @@ impl Editor {
                 }
             }
             if let Some(au) = &a.audio {
-                for (k, v) in [("Artist", &au.artist), ("Title", &au.title), ("Album", &au.album), ("Genre", &au.genre), ("Type", &au.audio_type)] {
+                for (k, v) in [("艺术家", &au.artist), ("Title", &au.title), ("专辑", &au.album), ("Genre", &au.genre), ("Type", &au.audio_type)] {
                     if !v.is_empty() {
                         rows.push((k.into(), v.clone()));
                     }
                 }
                 rows.push(("Duration".into(), model::duration_label(au.duration)));
             }
-            rows.push(("Price".into(), match a.price { Price::Free => "免费".into(), p => p.label(false) }));
+            rows.push(("价格".into(), match a.price { Price::Free => "免费".into(), p => p.label(false) }));
             rows.push(("资源 ID".into(), id.to_string()));
             rows.push(("Type".into(), kind.noun().into()));
             for (k, v) in rows {
@@ -1555,7 +1555,7 @@ impl Editor {
             if tab == Tab::Inventory {
                 let te = egui::TextEdit::singleline(&mut self.toolbox.st.inv_query)
                     .id(ui.id().with("tb_inv_search"))
-                    .hint_text("Search")
+                    .hint_text("搜索")
                     .desired_width(ui.available_width() - 8.0);
                 let resp = ui.add(te);
                 if resp.gained_focus() {
@@ -1816,7 +1816,7 @@ impl Editor {
                     ui.radio_value(&mut f.sort, Sort::Relevance, "相关度");
                     ui.radio_value(&mut f.sort, Sort::Ratings, "Rating");
                     ui.add_space(6.0);
-                    ui.label(egui::RichText::new("Creators").font(bold(13.0)).color(theme::text()));
+                    ui.label(egui::RichText::new("创作者").font(bold(13.0)).color(theme::text()));
                     ui.checkbox(&mut f.include_unverified, "包含未验证创作者");
                     ui.horizontal_wrapped(|ui| {
                         ui.label(egui::RichText::new("⚠").color(theme::warn()));
@@ -1838,7 +1838,7 @@ impl Editor {
                     ui.horizontal(|ui| {
                         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                             if creator_enter
-                                || ui.add(egui::Button::new(egui::RichText::new("Search").color(theme::text_on(theme::accent()))).fill(theme::accent())).clicked()
+                                || ui.add(egui::Button::new(egui::RichText::new("搜索").color(theme::text_on(theme::accent()))).fill(theme::accent())).clicked()
                             {
                                 f.creator_name = self.toolbox.ui.creator_text.trim().to_string();
                                 f.creators = CreatorFilter::All;
@@ -1862,16 +1862,16 @@ impl Editor {
                         });
                         f.audio_min_s = (lo > 0).then_some(lo);
                         f.audio_max_s = (hi < 600).then_some(hi.max(lo));
-                        ui.label(egui::RichText::new("Artist").font(bold(13.0)).color(theme::text()));
-                        ui.add(egui::TextEdit::singleline(&mut f.artist).id(ui.id().with("tb_filter_artist")).hint_text("Artist").desired_width(f32::INFINITY));
-                        ui.label(egui::RichText::new("Album").font(bold(13.0)).color(theme::text()));
-                        ui.add(egui::TextEdit::singleline(&mut f.album).id(ui.id().with("tb_filter_album")).hint_text("Album").desired_width(f32::INFINITY));
+                        ui.label(egui::RichText::new("艺术家").font(bold(13.0)).color(theme::text()));
+                        ui.add(egui::TextEdit::singleline(&mut f.artist).id(ui.id().with("tb_filter_artist")).hint_text("艺术家").desired_width(f32::INFINITY));
+                        ui.label(egui::RichText::new("专辑").font(bold(13.0)).color(theme::text()));
+                        ui.add(egui::TextEdit::singleline(&mut f.album).id(ui.id().with("tb_filter_album")).hint_text("专辑").desired_width(f32::INFINITY));
                     } else if !matches!(kind, Kind::Decal | Kind::Video | Kind::Font) {
-                        ui.label(egui::RichText::new("Price").font(bold(13.0)).color(theme::text()));
+                        ui.label(egui::RichText::new("价格").font(bold(13.0)).color(theme::text()));
                         price_editor(ui, &mut f);
                         if matches!(kind, Kind::Model | Kind::Package) {
                             ui.add_space(6.0);
-                            ui.label(egui::RichText::new("Contains").font(bold(13.0)).color(theme::text()));
+                            ui.label(egui::RichText::new("包含").font(bold(13.0)).color(theme::text()));
                             ui.label(egui::RichText::new("仅显示包含以下一种或多种实例的物品").size(11.5).color(theme::text_dim()));
                             contains_editor(ui, &mut f);
                         }
@@ -1882,7 +1882,7 @@ impl Editor {
                             f = super::api::Filters::default();
                             self.toolbox.ui.creator_text.clear();
                         }
-                        if ui.button("Done").clicked() {
+                        if ui.button("完成").clicked() {
                             close = true;
                         }
                     });
@@ -1919,7 +1919,7 @@ impl Editor {
                 if t > 0.5 {
                     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                         ui.add_space(6.0);
-                        if ui.small_button("Cancel").clicked() {
+                        if ui.small_button("取消").clicked() {
                             cmds.push(Cmd::CancelInsert(job));
                         }
                     });
@@ -1937,22 +1937,22 @@ impl Editor {
                     "\"{}\" contains {count} script(s). Scripts can change your experience in unexpected ways. Only insert assets from creators you trust.",
                     ready.asset.name
                 ),
-                vec![("插入", true, false), ("Cancel", false, false)],
+                vec![("插入", true, false), ("取消", false, false)],
             ),
             Ask::ToolHome { ready } => (
                 "插入工具",
                 format!("\"{}\" 是 Tool。放入 Workspace 还是 StarterPack（玩家生成时获得）？", ready.asset.name),
-                vec![("Workspace", true, false), ("StarterPack", true, true), ("Cancel", false, false)],
+                vec![("Workspace", true, false), ("StarterPack", true, true), ("取消", false, false)],
             ),
             Ask::GetPlugin { asset } => (
                 "获取插件",
                 format!("要以免费方式获取 {} 的 \"{}\" 吗？将添加到你的背包并安装。", asset.name, asset.creator.name),
-                vec![("获取", true, false), ("Cancel", false, false)],
+                vec![("获取", true, false), ("取消", false, false)],
             ),
             Ask::Paid { asset } => (
                 "购买物品",
                 format!("\"{}\" 价格为 {}。rustudio 不会购买：请打开其 Creator Store 页面购买。", asset.name, asset.price.label(false)),
-                vec![("打开商店页面", true, false), ("Cancel", false, false)],
+                vec![("打开商店页面", true, false), ("取消", false, false)],
             ),
         };
         let ask_order = if rustudio_core::rustudio_settings::mobile_ui() {

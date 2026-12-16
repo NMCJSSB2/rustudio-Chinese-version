@@ -1497,7 +1497,7 @@ impl Editor {
                     divider(ui);
                     self.rb(ui, "indent-increase", "Format", "format_document", false, a);
                     self.rb(ui, "search", "Find", "find_in_place", false, a);
-                    self.rb(ui, "list-numbers", "Go to Line", "goto_line", false, a);
+                    self.rb(ui, "list-numbers", "跳转到行", "goto_line", false, a);
                     divider(ui);
                     let cmd_on = self.action_state("command_bar").1 == Some(true);
                     self.rb(ui, "terminal-2", "Command", "command_bar", cmd_on, a);

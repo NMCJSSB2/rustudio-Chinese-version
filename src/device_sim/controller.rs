@@ -259,18 +259,18 @@ fn vr_section(ui: &mut egui::Ui, full: Rect, y: f32) {
     let mut c = ui.new_child(egui::UiBuilder::new().max_rect(r).layout(egui::Layout::top_down(egui::Align::Min)));
     c.disable();
     c.add_space(6.0);
-    c.label("VR controllers aren't simulated in Rustudio.");
+    c.label("Rustudio 尚不支持模拟 VR 控制器。");
     c.horizontal(|ui| {
-        ui.label("Move and rotate:");
+        ui.label("移动和旋转：");
         ui.add(egui::RadioButton::new(false, ""));
     });
     c.horizontal(|ui| {
         let (mut a, mut b, mut d) = (true, false, false);
-        ui.checkbox(&mut a, "Headset");
-        ui.checkbox(&mut b, "Left Controller");
-        ui.checkbox(&mut d, "Right Controller");
+        ui.checkbox(&mut a, "头戴式设备");
+        ui.checkbox(&mut b, "左侧控制器");
+        ui.checkbox(&mut d, "右侧控制器");
     });
-    c.label("Translation sensitivity:");
+    c.label("平移灵敏度：");
     let mut s = 5.0f32;
     c.add(egui::Slider::new(&mut s, 1.0..=10.0));
 }

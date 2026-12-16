@@ -856,10 +856,10 @@ impl Editor {
                      compared to opening a local copy.",
                 );
                 ui.add_space(8.0);
-                ui.checkbox(&mut self.cloud.tc_dont_show_again, "Don't show this warning again");
+                ui.checkbox(&mut self.cloud.tc_dont_show_again, "不再显示此警告");
                 ui.add_space(10.0);
                 ui.horizontal(|ui| {
-                    if ui.button("Open Local Copy (Safe)").clicked() {
+                    if ui.button("打开本地副本（安全模式）").clicked() {
                         choice = Some("copy");
                     }
                     if ui

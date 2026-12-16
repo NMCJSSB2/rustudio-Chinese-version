@@ -306,12 +306,12 @@ impl Editor {
                 .unwrap_or_default();
             let modal = egui::Modal::new(egui::Id::new("local_asset_upload")).show(ctx, |ui| {
                 ui.set_width((ctx.content_rect().width() - 52.0).clamp(236.0, 405.0));
-                ui.heading("Upload local assets");
+                ui.heading("上传本地资源");
                 ui.label(format!("Signed in as {} ({})", manager.user_name, batch.account));
                 let dest = groups.iter().find(|g| Some(g.0) == batch.group)
                     .map(|(id, name)| format!("{name} ({id})")).unwrap_or("My Inventory".into());
                 ui.horizontal(|ui| {
-                    ui.label("Owner");
+                    ui.label("所有者");
                     egui::ComboBox::from_id_salt("local_owner").selected_text(dest).show_ui(ui, |ui| {
                         ui.selectable_value(&mut batch.group, None, "My Inventory");
                         for (id, name) in groups {
@@ -334,18 +334,18 @@ impl Editor {
                     });
                 ui.separator();
                 if batch.items.iter().any(|row| row.kind == Ok(Kind::Mesh)) {
-                    ui.label("Static meshes use the mesh ID inside a Model. Skinned and multi-LOD meshes require original Roblox Asset Delivery files. Textures upload separately.");
+                    ui.label("静态网格体使用 Model 内部的网格 ID。蒙皮网格体和多细节级别（LOD）网格体需要原始 Roblox Asset Delivery 文件。纹理需单独上传。");
                 }
-                ui.label("Successful uploads replace all matching uses in this place. Undo restores local references. It cannot delete assets on Roblox.");
-                ui.label("Review experience permissions separately.");
+                ui.label("上传成功后会替换此场景中所有匹配的引用。撤销操作可恢复本地引用，但无法删除 Roblox 上的资源。");
+                ui.label("请单独检查体验权限。");
                 if batch.items.iter().any(|r| local.errors.contains_key(r.key())) {
-                    ui.colored_label(theme::warn(), "Check your inventory before retrying an interrupted upload. It may already exist.");
+                    ui.colored_label(theme::warn(), "重试中断的上传前，请先检查你的库存；该资源可能已经上传成功。");
                 }
                 ui.horizontal(|ui| {
-                    if ui.button(format!("Upload and Replace ({})", batch.items.len())).clicked() {
+                    if ui.button(format!("上传并替换（{}）", batch.items.len())).clicked() {
                         batch.confirmed = true;
                     }
-                    if ui.button("Cancel").clicked() { ui.close(); }
+                    if ui.button("取消").clicked() { ui.close(); }
                 });
             });
             if !batch.confirmed {
@@ -552,7 +552,7 @@ impl AssetManager {
     pub(super) fn draw_local_details(&mut self, ui: &mut egui::Ui, dctx: &super::ui::DrawCtx<'_>) {
         let local = &self.local;
         let Some(row) = local.focused.and_then(|i| local.rows.get(i)).filter(|_| !local.playing) else {
-            ui.weak("Select a local asset to view its details.");
+            ui.weak("选择一个本地资源以查看详情。");
             return;
         };
         egui::ScrollArea::vertical().id_salt("local_details").show(ui, |ui| {
@@ -574,7 +574,7 @@ impl AssetManager {
             }
             ui.add(egui::Label::new(details(row)).wrap().selectable(true));
             ui.separator();
-            if ui.button("Select Usages").clicked() {
+            if ui.button("选择使用位置").clicked() {
                 self.actions.push(Action::SelectInstances(row.usages.clone()));
             }
             for &id in &row.usages {
@@ -593,14 +593,14 @@ impl AssetManager {
         let ui = &mut panel;
         let local = &mut self.local;
         if local.playing {
-            ui.label("Stop Play to view local assets.");
+            ui.label("请停止运行以查看本地资源。");
             return;
         }
         let query = self.query.trim().to_lowercase();
         let visible = local.visible(&query);
         if local.rows.is_empty() && rect.height() < 155. {
-            ui.label("No local assets in this place.");
-            ui.label("Choose Import, then Insert Locally.");
+            ui.label("此场景中没有本地资源。");
+            ui.label("选择“导入”，然后选择“在本地插入”。");
             return;
         }
         if local.rows.is_empty() {
@@ -653,7 +653,7 @@ impl AssetManager {
             if ui
                 .add_enabled(
                     !selected.is_empty() || local.focused.is_some(),
-                    egui::Button::new(if compact { "Usages" } else { "Select Usages" }),
+                    egui::Button::new(if compact { "Usages" } else { "选择使用位置" }),
                 )
                 .clicked()
             {
@@ -669,7 +669,7 @@ impl AssetManager {
             }
         });
         if visible.is_empty() {
-            ui.label("No local assets match this search or filter.");
+            ui.label("没有符合此搜索或筛选条件的本地资源。");
             return;
         }
         let mut select = None;
@@ -901,7 +901,7 @@ impl AssetManager {
                                 individual = Some(i);
                                 ui.close();
                             }
-                            if ui.button("Select Usages").clicked() {
+                            if ui.button("选择使用位置").clicked() {
                                 self.actions.push(Action::SelectInstances(row.usages.clone()));
                                 ui.close();
                             }

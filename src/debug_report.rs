@@ -492,7 +492,7 @@ impl DebugReportDialog {
                         ui.horizontal(|ui| {
                             ui.label(RichText::new(label).color(Color32::from_rgb(245, 214, 216)).size(12.5));
                             ui.add_space(6.0);
-                            if ui.button("Send Debug Report…").clicked() {
+                            if ui.button("发送调试报告…").clicked() {
                                 self.crash_banner_dismissed = true;
                                 self.open_dialog(true);
                             }
@@ -527,7 +527,7 @@ impl DebugReportDialog {
             );
             ui.add_space(8.0);
 
-            if ui.checkbox(&mut enabled, "Enable Debug Logging").changed() {
+            if ui.checkbox(&mut enabled, "启用调试日志").changed() {
                 web_set_config(enabled, &self.tag);
                 self.preview_dirty = true;
                 self.set_feedback(if enabled {
@@ -539,11 +539,11 @@ impl DebugReportDialog {
 
             ui.add_space(6.0);
             ui.horizontal(|ui| {
-                ui.label("Tag / Username:");
+                ui.label("标签 / 用户名：");
                 let te = ui.add(
                     egui::TextEdit::singleline(&mut self.tag)
                         .desired_width(180.0)
-                        .hint_text("optional (e.g. discord handle)"),
+                        .hint_text("选填（例如 Discord 用户名）"),
                 );
                 if te.changed() {
                     let clean = core_log::sanitize_tag(&self.tag);
@@ -559,7 +559,7 @@ impl DebugReportDialog {
             let live_sid = web_get_sid();
             let sid_display = if live_sid.is_empty() { sid } else { live_sid };
             ui.horizontal(|ui| {
-                ui.label("Session ID:");
+                ui.label("会话 ID：");
                 if enabled && !sid_display.is_empty() {
                     ui.label(
                         RichText::new(&sid_display)
@@ -578,7 +578,7 @@ impl DebugReportDialog {
 
             ui.add_space(10.0);
             ui.horizontal_wrapped(|ui| {
-                if ui.button("Copy Debug Logs").clicked() {
+                if ui.button("复制调试日志").clicked() {
                     if web_copy_logs() {
                         self.set_feedback("Copied scrubbed debug logs to clipboard");
                     } else {
@@ -588,7 +588,7 @@ impl DebugReportDialog {
                     }
                 }
                 if ui
-                    .add_enabled(enabled, egui::Button::new("Send Snapshot / Flush"))
+                    .add_enabled(enabled, egui::Button::new("发送快照 / 刷新缓冲区"))
                     .clicked()
                 {
                     if web_flush_now() {
@@ -597,7 +597,7 @@ impl DebugReportDialog {
                         self.set_feedback("Could not reach debug relay; use Copy Debug Logs");
                     }
                 }
-                if ui.small_button("Refresh Preview").clicked() {
+                if ui.small_button("刷新预览").clicked() {
                     self.preview_dirty = true;
                 }
             });
@@ -688,7 +688,7 @@ impl DebugReportDialog {
 
             ui.add_space(6.0);
             ui.horizontal(|ui| {
-                ui.label("Tag / Username:");
+                ui.label("标签 / 用户名：");
                 let te = ui.add(
                     egui::TextEdit::singleline(&mut self.tag)
                         .desired_width(180.0)
@@ -705,11 +705,11 @@ impl DebugReportDialog {
 
             ui.add_space(4.0);
             ui.horizontal(|ui| {
-                ui.label("Note (optional):");
+                ui.label("备注（选填）：");
                 let te = ui.add(
                     egui::TextEdit::singleline(&mut self.note)
                         .desired_width(ui.available_width().max(180.0))
-                        .hint_text("Brief note about what happened…"),
+                        .hint_text("简要描述发生的情况…"),
                 );
                 if te.changed() {
                     self.preview_dirty = true;
@@ -731,7 +731,7 @@ impl DebugReportDialog {
                 ui.add_space(6.0);
                 let sid = rustudio_core::android_telemetry::session_id();
                 ui.horizontal_wrapped(|ui| {
-                    ui.label(RichText::new("Session ID:").color(theme::text_dim()));
+                    ui.label(RichText::new("会话 ID：").color(theme::text_dim()));
                     ui.label(RichText::new(sid).monospace().strong());
                     if ui.small_button("Copy ID").clicked() {
                         Self::copy_text(ctx, sid);
@@ -740,7 +740,7 @@ impl DebugReportDialog {
                 });
                 let mut auto_on = rustudio_core::android_telemetry::enabled();
                 if ui
-                    .checkbox(&mut auto_on, "Auto-upload early-access diagnostics & perf logs")
+                    .checkbox(&mut auto_on, "自动上传抢先体验版诊断信息和性能日志")
                     .changed()
                 {
                     rustudio_core::android_telemetry::set_enabled(auto_on);
@@ -773,7 +773,7 @@ impl DebugReportDialog {
                     self.send_state = SendState::Sending { report_id, rx };
                 }
 
-                if ui.button("Copy Report").clicked() {
+                if ui.button("复制报告").clicked() {
                     let crash_opt = self.include_crash.then_some(self.latest_crash.as_ref()).flatten();
                     let sid = core_log::generate_report_id(&self.tag);
                     let payload = build_desktop_report(&sid, &self.note, output, crash_opt);
@@ -782,7 +782,7 @@ impl DebugReportDialog {
                 }
 
                 if ui
-                    .add_enabled(self.save_rx.is_none(), egui::Button::new("Save to File…"))
+                    .add_enabled(self.save_rx.is_none(), egui::Button::new("保存到文件…"))
                     .clicked()
                 {
                     let crash_opt = self.include_crash.then_some(self.latest_crash.as_ref()).flatten();
@@ -813,7 +813,7 @@ impl DebugReportDialog {
                 }
 
                 #[cfg(any(target_os = "android", target_os = "ios"))]
-                if ui.button("Share Report").clicked() {
+                if ui.button("分享报告").clicked() {
                     let crash_opt = self.include_crash.then_some(self.latest_crash.as_ref()).flatten();
                     let sid = if self.tag.is_empty() {
                         rustudio_core::android_telemetry::session_id().to_string()
@@ -826,7 +826,7 @@ impl DebugReportDialog {
                 }
 
                 #[cfg(not(any(target_os = "android", target_os = "ios")))]
-                if ui.button("Open Logs Folder").clicked() {
+                if ui.button("打开日志文件夹").clicked() {
                     if let Err(e) = rustudio_core::diagnostics::open_folder() {
                         copied_feedback = Some(format!("Could not open logs folder: {e}"));
                     }
@@ -845,7 +845,7 @@ impl DebugReportDialog {
                 SendState::Sending { report_id, .. } => {
                     ui.horizontal(|ui| {
                         ui.spinner();
-                        ui.label(format!("Sending debug report {report_id}…"));
+                        ui.label(format!("正在发送调试报告 {report_id}…"));
                     });
                 }
                 SendState::Sent { report_id } => {

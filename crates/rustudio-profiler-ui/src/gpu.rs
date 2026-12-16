@@ -104,9 +104,9 @@ pub(crate) fn show(w: &mut ProfilerWindow, ui: &mut Ui, cap: &Capture) {
                 let inspect_label = if pending {
                     "Capturing…"
                 } else if armed {
-                    "Picking Pixel"
+                    "正在拾取像素"
                 } else {
-                    "Inspect Pixel"
+                    "检查像素"
                 };
                 let inspect_kind = if armed || pending {
                     BtnKind::Primary
@@ -129,7 +129,7 @@ pub(crate) fn show(w: &mut ProfilerWindow, ui: &mut Ui, cap: &Capture) {
                 if show_extra {
                     if button_ex(
                         ui,
-                        if freeze { "Frozen" } else { "Freeze" },
+                        if freeze { "已冻结" } else { "冻结" },
                         if freeze { BtnKind::On } else { BtnKind::Normal },
                         None,
                         Some(if freeze { "player-play" } else { "player-pause" }),
@@ -141,7 +141,7 @@ pub(crate) fn show(w: &mut ProfilerWindow, ui: &mut Ui, cap: &Capture) {
                     }
                     if button_ex(
                         ui,
-                        "Shader Probe",
+                        "着色器探针",
                         if probe_on { BtnKind::On } else { BtnKind::Normal },
                         None,
                         Some("cpu"),
@@ -199,9 +199,9 @@ pub(crate) fn show(w: &mut ProfilerWindow, ui: &mut Ui, cap: &Capture) {
 
     if passes.is_empty() {
         let msg = if w.cfg.gpu_timing {
-            "No GPU timings in this range yet (adapter needs timestamp queries inside encoders)"
+            "此范围内暂无 GPU 计时数据（适配器需要支持在编码器中进行时间戳查询）"
         } else {
-            "GPU timing is off (Customize > Display)"
+            "GPU 计时已关闭（自定义 > 显示）"
         };
         ui.painter().text(
             table_rect.center(),
@@ -227,9 +227,9 @@ pub(crate) fn show(w: &mut ProfilerWindow, ui: &mut Ui, cap: &Capture) {
         };
         let cols = [
             ("Pass", 0.0),
-            ("Avg ms", avg_w),
-            ("Max ms", max_w),
-            ("Share", share_w),
+            ("平均毫秒", avg_w),
+            ("最大毫秒", max_w),
+            ("占比", share_w),
             ("History", hist_w),
         ];
         let fixed: f32 = cols.iter().map(|c| c.1).sum();

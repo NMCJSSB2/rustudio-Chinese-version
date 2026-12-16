@@ -768,7 +768,7 @@ impl OutputState {
                         ui.checkbox(&mut self.wrap_text, "自动换行");
                         let mut clear =
                             crate::studio_settings::flag("Studio", "Clear Output On Start", true);
-                        if ui.checkbox(&mut clear, "Clear On Play").changed() {
+                        if ui.checkbox(&mut clear, "运行时清空").changed() {
                             crate::studio_settings::set(
                                 "Studio",
                                 "Clear Output On Start",
@@ -776,7 +776,7 @@ impl OutputState {
                             );
                         }
                         if let Some(path) = rustudio_core::diagnostics::path() {
-                            if ui.button("Copy Diagnostic Log Path").clicked() {
+                            if ui.button("复制诊断日志路径").clicked() {
                                 ui.ctx().copy_text(path.display().to_string());
                             }
                         }

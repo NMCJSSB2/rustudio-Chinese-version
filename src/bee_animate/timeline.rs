@@ -95,22 +95,22 @@ impl BeeAnimatePlugin {
                         }
                     }
                     ui.separator();
-                    if ui.button("Open project…").clicked() {
+                    if ui.button("打开项目…").clicked() {
                         Self::dialog(ctx, false);
                         ui.close();
                     }
-                    if ui.button("Save project…").clicked() {
+                    if ui.button("保存项目…").clicked() {
                         Self::dialog(ctx, true);
                         ui.close();
                     }
                     let count=super::ops::clip_fragments(&self.inner.state).count();
-                    if ui.add_enabled(self.inner.state.animation_data.is_some(),egui::Button::new("Open event script"))
+                    if ui.add_enabled(self.inner.state.animation_data.is_some(),egui::Button::new("打开事件脚本"))
                         .on_hover_text(format!("Edit all {count} fragments and shared helpers in Script Editor."))
                         .clicked() {
                         act.open_module=true;
                         ui.close();
                     }
-                    if ui.button("Export scene…").clicked() {
+                    if ui.button("导出场景…").clicked() {
                         ctx.requests.push(
                             crate::plugin_host::native::NativePluginRequest::OpenFileDialog {
                                 tag: super::project::EXPORT.into(),
@@ -319,14 +319,14 @@ impl BeeAnimatePlugin {
                                 .range(0.1..=MAX_ANIMATION_LENGTH as f32 / RATE)
                                 .suffix(" s"),
                         )
-                        .on_hover_text("Scene duration, at least as long as the last key")
+                        .on_hover_text("场景时长，至少应覆盖最后一个关键帧")
                         .changed()
                     {
                         self.project.duration = (duration * RATE).round() as i32;
                     }
                     ui.separator();
                     self.track_menu(ui, ctx, t);
-                    if ui.button("+ Camera key").clicked() {
+                    if ui.button("+ 摄像机关键帧").clicked() {
                         self.extras
                             .camera_fx
                             .keys
@@ -447,12 +447,12 @@ impl BeeAnimatePlugin {
                         }
                         if idx < n {
                             action.context_menu(|ui| {
-                                if n > 1 && ui.button("Remove rig from scene").clicked() {
+                                if n > 1 && ui.button("从场景中移除骨架").clicked() {
                                     remove = Some(idx);
                                     ui.close();
                                 }
                             });
-                            action.on_hover_text("Open joint tracks in Clip");
+                            action.on_hover_text("在 Clip 中打开关节轨道");
                         }
                         for &key in ticks {
                             let center = Pos2::new(x(key), r.center().y);
@@ -639,8 +639,8 @@ impl BeeAnimatePlugin {
         act
     }
     fn track_menu(&mut self, ui: &mut Ui, ctx: &mut NativeHostCtx<'_>, t: i32) {
-        ui.menu_button("+ Track", |ui| {
-            ui.weak("Selected object and lighting");
+        ui.menu_button("+ 轨道", |ui| {
+            ui.weak("所选对象和灯光");
             let r = ctx.doc.selection.first().copied();
             let mut targets = vec![];
             if let Some(r) = r {
@@ -709,7 +709,7 @@ impl BeeAnimatePlugin {
             }
             ui.horizontal_wrapped(|ui| {
                 self.track_menu(ui, ctx, self.inner.state.playback.playhead);
-                if !self.project.overview && ui.button("Open scene timeline").clicked() {
+                if !self.project.overview && ui.button("打开场景时间轴").clicked() {
                     self.project.overview = true;
                     self.inner.state.playback.set_play_state(PlayState::Pause);
                 }
@@ -731,7 +731,7 @@ impl BeeAnimatePlugin {
         let t = self.inner.state.playback.playhead;
         ui.label(RichText::new(&tr.property).strong());
         ui.horizontal(|ui| {
-            if ui.button("+ Key here").clicked() {
+            if ui.button("+ 在此处添加关键帧").clicked() {
                 let v = tr.sample(t);
                 if let Some(v) = v {
                     tr.keys.insert(t, v);
@@ -740,7 +740,7 @@ impl BeeAnimatePlugin {
                 }
             }
             if ui
-                .add_enabled(tr.keys.contains_key(&t), egui::Button::new("Delete key"))
+                .add_enabled(tr.keys.contains_key(&t), egui::Button::new("删除关键帧"))
                 .clicked()
             {
                 tr.keys.remove(&t);
@@ -770,9 +770,9 @@ impl BeeAnimatePlugin {
                 }
             }
         } else {
-            ui.weak("Scrub to a diamond or add a key to edit values.");
+            ui.weak("拖动播放头到菱形标记处，或添加关键帧以编辑数值。");
         }
-        if ui.button("Remove track").clicked() {
+        if ui.button("移除轨道").clicked() {
             self.project.tracks.remove(i).clear(ctx.doc);
             self.project.selected = None;
         }
@@ -854,7 +854,7 @@ fn camera_editor(
             .add(egui::Slider::new(&mut key.fov_deg, 15.0..=120.0).text("FOV"))
             .changed();
     } else if let Some(c) = evaluate_camera_fx(fx, t, 30) {
-        ui.weak(format!("Interpolated view   ·   {:.1}°", c.fov_deg));
+        ui.weak(format!("插值视图   ·   {:.1}°", c.fov_deg));
     }
     if let Some((&start, _)) = fx
         .keys

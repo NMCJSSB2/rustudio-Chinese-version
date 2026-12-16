@@ -674,7 +674,7 @@ fn draw_event_track_row(
             ui.id().with("event_filter_btn"),
             Sense::click(),
         )
-        .on_hover_text("Filter Animation Events");
+        .on_hover_text("筛选动画事件");
     if filter_resp.hovered() {
         ui.painter()
             .rect_filled(filter_rect, CornerRadius::same(2), theme.scrollbar_hover);
@@ -705,11 +705,11 @@ fn draw_event_track_row(
                 }
             }
             ui.separator();
-            if ui.button("Everything").clicked() {
+            if ui.button("全部").clicked() {
                 state.event_filters = all_names.into_iter().collect();
                 ui.close();
             }
-            if ui.button("Nothing").clicked() {
+            if ui.button("无").clicked() {
                 state.event_filters.clear();
                 ui.close();
             }
@@ -806,7 +806,7 @@ fn show_event_context_menu_items(
         ui.close();
     }
     if ui
-        .add_enabled(has_sel, egui::Button::new("Delete"))
+        .add_enabled(has_sel, egui::Button::new("删除"))
         .clicked()
     {
         crate::anim_editor::events::delete_selected_events(state);
@@ -814,18 +814,18 @@ fn show_event_context_menu_items(
         ui.close();
     }
     ui.separator();
-    if ui.add_enabled(has_sel, egui::Button::new("Cut")).clicked() {
+    if ui.add_enabled(has_sel, egui::Button::new("剪切")).clicked() {
         crate::anim_editor::events::copy_selected_events(state);
         crate::anim_editor::events::delete_selected_events(state);
         action = DopeSheetAction::EventsModified;
         ui.close();
     }
-    if ui.add_enabled(has_sel, egui::Button::new("Copy")).clicked() {
+    if ui.add_enabled(has_sel, egui::Button::new("复制")).clicked() {
         crate::anim_editor::events::copy_selected_events(state);
         ui.close();
     }
     if ui
-        .add_enabled(can_paste, egui::Button::new("Paste"))
+        .add_enabled(can_paste, egui::Button::new("粘贴"))
         .clicked()
     {
         crate::anim_editor::events::paste_events(state, state.playback.playhead);
@@ -1135,7 +1135,7 @@ fn show_timeline_context_menu(
             })
             .unwrap_or(state.playback.playhead);
 
-        if ui.button("Add Keyframe").clicked() {
+        if ui.button("添加关键帧").clicked() {
             if let (Some(inst), Some(path)) = (
                 state.right_click_context.instance_name.clone(),
                 state.right_click_context.path.clone(),
@@ -1148,18 +1148,18 @@ fn show_timeline_context_menu(
 
         ui.separator();
 
-        if ui.add_enabled(has_sel, egui::Button::new("Cut")).clicked() {
+        if ui.add_enabled(has_sel, egui::Button::new("剪切")).clicked() {
             crate::anim_editor::ops::copy_selected_keyframes(state);
             crate::anim_editor::ops::delete_selected_keyframes(state);
             action = DopeSheetAction::KeyframesModified;
             ui.close();
         }
-        if ui.add_enabled(has_sel, egui::Button::new("Copy")).clicked() {
+        if ui.add_enabled(has_sel, egui::Button::new("复制")).clicked() {
             crate::anim_editor::ops::copy_selected_keyframes(state);
             ui.close();
         }
         if ui
-            .add_enabled(can_paste, egui::Button::new("Paste"))
+            .add_enabled(can_paste, egui::Button::new("粘贴"))
             .clicked()
         {
             crate::anim_editor::ops::paste_keyframes(state, state.playback.playhead);
@@ -1167,7 +1167,7 @@ fn show_timeline_context_menu(
             ui.close();
         }
         if ui
-            .add_enabled(has_sel, egui::Button::new("Delete"))
+            .add_enabled(has_sel, egui::Button::new("删除"))
             .clicked()
         {
             crate::anim_editor::ops::delete_selected_keyframes(state);
@@ -1175,7 +1175,7 @@ fn show_timeline_context_menu(
             ui.close();
         }
         if ui
-            .add_enabled(has_sel, egui::Button::new("Reset Selected"))
+            .add_enabled(has_sel, egui::Button::new("重置所选项"))
             .clicked()
         {
             crate::anim_editor::ops::reset_selected_keyframes(state);
@@ -1187,7 +1187,7 @@ fn show_timeline_context_menu(
 
         if is_channel {
             ui.add_enabled_ui(has_sel, |ui| {
-                ui.menu_button("Interpolation Mode", |ui| {
+                ui.menu_button("插值模式", |ui| {
                     for &mode in KEY_INTERPOLATION_MODE_ORDER {
                         if ui.button(mode.as_str()).clicked() {
                             let patch = KeyframePatch {
@@ -1203,7 +1203,7 @@ fn show_timeline_context_menu(
             });
         } else {
             ui.add_enabled_ui(has_sel, |ui| {
-                ui.menu_button("Easing Style", |ui| {
+                ui.menu_button("缓动样式", |ui| {
                     for &style in EASING_STYLE_ORDER {
                         if ui.button(style.display_text()).clicked() {
                             let patch = KeyframePatch {
@@ -1216,7 +1216,7 @@ fn show_timeline_context_menu(
                         }
                     }
                 });
-                ui.menu_button("Easing Direction", |ui| {
+                ui.menu_button("缓动方向", |ui| {
                     for &dir in EASING_DIRECTION_ORDER {
                         if ui.button(dir.as_str()).clicked() {
                             let patch = KeyframePatch {
@@ -1234,7 +1234,7 @@ fn show_timeline_context_menu(
 
         ui.separator();
 
-        if ui.button("Rename Keyframe...").clicked() {
+        if ui.button("重命名关键帧…").clicked() {
             let existing = state
                 .animation_data
                 .as_ref()
@@ -1249,13 +1249,13 @@ fn show_timeline_context_menu(
             ui.close();
         }
         if ui
-            .add_enabled(multi_ticks, egui::Button::new("Change Duration..."))
+            .add_enabled(multi_ticks, egui::Button::new("更改时长…"))
             .clicked()
         {
             action = DopeSheetAction::OpenChangeDurationDialog;
             ui.close();
         }
-        if ui.button("Select All").clicked() {
+        if ui.button("全选").clicked() {
             crate::anim_editor::selection::select_all_keyframes(state);
             action = DopeSheetAction::SelectionChanged;
             ui.close();

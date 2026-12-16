@@ -332,21 +332,21 @@ impl ManageAddonsDialog {
         ui.horizontal(|ui| {
             ui.add(
                 egui::TextEdit::singleline(&mut self.search)
-                    .hint_text("Search installed addons…")
+                    .hint_text("搜索已安装的扩展…")
                     .desired_width(search_w),
             );
             ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
                 #[cfg(not(target_arch = "wasm32"))]
                 if ui
                     .button("打开文件夹")
-                    .on_hover_text("Open the user addons directory")
+                    .on_hover_text("打开用户扩展目录")
                     .clicked()
                 {
                     actions.open_folder = true;
                 }
                 if ui
                     .button("重新加载")
-                    .on_hover_text("Re-scan addons from disk")
+                    .on_hover_text("重新扫描磁盘中的扩展")
                     .clicked()
                 {
                     actions.reload = true;
@@ -354,15 +354,15 @@ impl ManageAddonsDialog {
                 let busy = self.pending_import.is_some();
                 #[cfg(not(target_arch = "wasm32"))]
                 if ui
-                    .add_enabled(!busy, egui::Button::new("Import Folder…"))
-                    .on_hover_text("Copy an addon folder containing addon.toml")
+                    .add_enabled(!busy, egui::Button::new("导入文件夹…"))
+                    .on_hover_text("复制包含 addon.toml 的扩展文件夹")
                     .clicked()
                 {
                     actions.import_folder = true;
                 }
                 if ui
-                    .add_enabled(!busy, egui::Button::new("Import .rsaddon…"))
-                    .on_hover_text("Install a packaged .rsaddon / .zip addon archive")
+                    .add_enabled(!busy, egui::Button::new("导入 .rsaddon…"))
+                    .on_hover_text("安装打包的 .rsaddon / .zip 扩展归档")
                     .clicked()
                 {
                     actions.import_archive = true;
@@ -906,7 +906,7 @@ impl ManageAddonsDialog {
                         .fill(accent);
                         if ui
                             .add(btn)
-                            .on_hover_text("Customize colors and layout live, or create a new theme")
+                            .on_hover_text("实时自定义颜色和布局，或创建新主题")
                             .clicked()
                         {
                             actions.open_theme_customizer = Some(None);
@@ -1249,7 +1249,7 @@ impl ManageAddonsDialog {
                     ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
                         ui.add(
                             egui::TextEdit::singleline(&mut self.snippet_search)
-                                .hint_text("Filter prefixes or descriptions…")
+                                .hint_text("筛选前缀或描述…")
                                 .desired_width(combo_w),
                         );
                     });
@@ -1681,7 +1681,7 @@ fn draw_programmable_inspector(
         draw_pill(ui, badge, col);
         if is_enabled {
             ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-                if ui.small_button("Reload VM").clicked() {
+                if ui.small_button("重新加载虚拟机").clicked() {
                     actions.reload_runtime_addon = Some(m.id.clone());
                 }
             });
@@ -1729,7 +1729,7 @@ fn draw_programmable_inspector(
             .inner_margin(Margin::symmetric(8, 6))
             .show(ui, |ui| {
                 ui.set_width(ui.available_width());
-                ui.label(RichText::new("Runtime Error").small().strong().color(theme::error()));
+                ui.label(RichText::new("运行时错误").small().strong().color(theme::error()));
                 ui.label(RichText::new(err).small().monospace());
             });
         ui.add_space(6.0);
@@ -1799,7 +1799,7 @@ fn draw_programmable_inspector(
             .show(ui, |ui| {
                 ui.set_width(ui.available_width());
                 if !panels.is_empty() {
-                    ui.label(RichText::new("Registered Panels").small().strong());
+                    ui.label(RichText::new("已注册面板").small().strong());
                     ui.add_space(2.0);
                     for p in &panels {
                         ui.horizontal(|ui| {
@@ -1824,7 +1824,7 @@ fn draw_programmable_inspector(
                     }
                 }
                 if !cmds.is_empty() {
-                    ui.label(RichText::new("Registered Commands").small().strong());
+                    ui.label(RichText::new("已注册命令").small().strong());
                     ui.add_space(2.0);
                     for c in &cmds {
                         ui.horizontal(|ui| {

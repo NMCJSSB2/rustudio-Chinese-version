@@ -54,7 +54,7 @@ pub fn show_control_panel(
         let sel_rect = Rect::from_min_size(panel_rect.min, Vec2::new(sel_w, TIMELINE_HEIGHT));
         let sel_resp = ui
             .interact(sel_rect, ui.id().with("clip_selector_btn_compact"), Sense::click())
-            .on_hover_text("Switch Animation");
+            .on_hover_text("切换动画");
         if sel_resp.hovered() || state.menus.show_clip_selector {
             ui.painter().rect_filled(
                 sel_rect.shrink(2.0),
@@ -82,7 +82,7 @@ pub fn show_control_panel(
         );
         let menu_resp = ui
             .interact(menu_rect, ui.id().with("clip_menu_btn_compact"), Sense::click())
-            .on_hover_text("Animation Clip Menu");
+            .on_hover_text("动画片段菜单");
         if menu_resp.hovered() || state.menus.show_clip_menu {
             ui.painter().rect_filled(
                 menu_rect.shrink(2.0),
@@ -269,7 +269,7 @@ fn draw_clip_dropdown(
             ui.id().with("clip_selector_dropdown"),
             Sense::click(),
         )
-        .on_hover_text(format!("{display_name} — Switch Animation"));
+        .on_hover_text(format!("{display_name} — 切换动画"));
 
     let sel_bg = if sel_resp.hovered() || state.menus.show_clip_selector {
         theme.scrollbar_hover
@@ -312,7 +312,7 @@ fn draw_clip_dropdown(
 
     let resp = ui
         .interact(btn_rect, ui.id().with("clip_menu_btn"), Sense::click())
-        .on_hover_text("Animation Clip Menu");
+        .on_hover_text("动画片段菜单");
     let p = ui.painter();
     if resp.hovered() || state.menus.show_clip_menu {
         p.rect_filled(

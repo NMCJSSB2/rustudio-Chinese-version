@@ -38,7 +38,7 @@ fn dual_sliders_for_region(
 }
 
 /// Renders the floating `"Face Controls"` window when `state.facs.show_panel` is true.
-/// Returns `true` if the user requested `"Focus Face"` (or turned on Auto-Focus Face).
+/// Returns `true` if the user requested `"聚焦面部"` (or turned on Auto-Focus Face).
 pub fn show_face_controls_window(
     ctx: &egui::Context,
     state: &mut EditorState,
@@ -79,22 +79,22 @@ fn show_face_controls_contents(
 
     // Top toolbar row 1: Symmetry, Auto-Focus Face, Focus Face.
     ui.horizontal_wrapped(|ui| {
-        let sym_btn = ui.selectable_label(state.facs.symmetry_enabled, "⇄ Symmetry");
+        let sym_btn = ui.selectable_label(state.facs.symmetry_enabled, "⇄ 对称");
         if sym_btn.clicked() {
             state.facs.symmetry_enabled = !state.facs.symmetry_enabled;
         }
-        sym_btn.on_hover_text("Mirror left/right FACS control edits symmetrically.");
+        sym_btn.on_hover_text("对 FACS 控件的左右编辑进行对称镜像。");
 
         let prev_auto = state.facs.auto_focus_face_enabled;
-        ui.checkbox(&mut state.facs.auto_focus_face_enabled, "Auto-Focus")
-            .on_hover_text("Automatically frame the rig's face when opening Face Controls.");
+        ui.checkbox(&mut state.facs.auto_focus_face_enabled, "自动聚焦")
+            .on_hover_text("打开面部控制时，自动将角色面部调整到视口中央。");
         if state.facs.auto_focus_face_enabled && !prev_auto {
             focus_requested = true;
         }
 
         if ui
-            .button("Focus Face")
-            .on_hover_text("Move viewport camera to frame the character's head.")
+            .button("聚焦面部")
+            .on_hover_text("移动视口摄像机，使角色头部位于画面中央。")
             .clicked()
         {
             focus_requested = true;
@@ -104,15 +104,15 @@ fn show_face_controls_contents(
     // Top toolbar row 2: Reset All, Add All FACS Tracks.
     ui.horizontal_wrapped(|ui| {
         if ui
-            .button("Reset All")
-            .on_hover_text("Reset all 50 FACS controls to 0 at the current playhead.")
+            .button("全部重置")
+            .on_hover_text("将当前播放头位置的全部 50 个 FACS 控件重置为 0。")
             .clicked()
         {
             reset_all_facs(state);
         }
         if ui
-            .button("Add All FACS Tracks")
-            .on_hover_text("Create tracks for all 50 FaceControls properties.")
+            .button("添加全部 FACS 轨道")
+            .on_hover_text("为全部 50 个 FaceControls 属性创建轨道。")
             .clicked()
         {
             add_all_facs_tracks(state);
@@ -136,7 +136,7 @@ fn show_face_controls_contents(
         );
         ui.add(
             egui::TextEdit::singleline(&mut search_text)
-                .hint_text("Filter 50 FACS controls...")
+                .hint_text("筛选 50 个 FACS 控件…")
                 .desired_width(ui.available_width() - 24.0),
         );
         if !search_text.is_empty() && ui.small_button("×").clicked() {
@@ -175,7 +175,7 @@ fn show_face_controls_contents(
                             .color(theme.bright_text),
                     );
                     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                        if ui.small_button("Reset Region").clicked() {
+                        if ui.small_button("重置区域").clicked() {
                             reset_region_facs(state, active_region);
                         }
                     });
@@ -346,7 +346,7 @@ fn show_eyes_drag_box(ui: &mut egui::Ui, state: &mut EditorState, theme: &AceThe
                     .color(theme.dimmed_text),
             );
             ui.add_space(4.0);
-            if ui.small_button("Center").clicked() {
+            if ui.small_button("居中").clicked() {
                 set_eyes_drag_box(state, 0.0, 0.0, true);
             }
             ui.label(

@@ -1136,7 +1136,7 @@ fn modern_color_dialog_ui(
             let eye_rect = Rect::from_min_size(Pos2::new(copy_rect.max.x + 6.0, y), Vec2::splat(row_h));
             let eye_resp = ui
                 .interact(eye_rect, ui.id().with("modern_eyedropper"), Sense::click())
-                .on_hover_text("Pick screen color");
+                .on_hover_text("拾取屏幕颜色");
             let eye_bg = if d.picking {
                 select_bg
             } else if eye_resp.hovered() {
@@ -1345,7 +1345,7 @@ fn modern_color_dialog_ui(
             );
             let add_resp = ui
                 .interact(add_rect, ui.id().with("modern_add_custom"), Sense::click())
-                .on_hover_text("Save current color");
+                .on_hover_text("保存当前颜色");
             p.rect_filled(
                 add_rect,
                 CornerRadius::same(5),

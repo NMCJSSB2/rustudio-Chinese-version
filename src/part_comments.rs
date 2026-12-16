@@ -1959,7 +1959,7 @@ impl PartCommentsState {
                     ui.horizontal(|ui| {
                         let edit_resp = ui.add(
                             egui::TextEdit::singleline(&mut self.draft_text)
-                                .hint_text("Reply…")
+                                .hint_text("回复…")
                                 .desired_width(composer_w),
                         );
                         if self.focus_draft {
@@ -2746,7 +2746,7 @@ impl PartCommentsState {
                     ui.horizontal(|ui| {
                         let resp = ui.add(
                             egui::TextEdit::singleline(draft)
-                                .hint_text("Write a reply…")
+                                .hint_text("撰写回复…")
                                 .desired_width(w),
                         );
                         if self.focus_reply_comment == Some(comment.id) {

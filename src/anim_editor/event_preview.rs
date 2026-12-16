@@ -126,8 +126,8 @@ impl Preview {
             let mut test = false;
             ui.horizontal(|ui| {
                 form::icon(ui, "code", 17., t.accent);
-                ui.label(RichText::new("Luau fragment").strong().size(13.))
-                    .on_hover_text("Shared by markers with this name on this rig");
+                ui.label(RichText::new("Luau 代码片段").strong().size(13.))
+                    .on_hover_text("此骨架上同名标记共用此代码");
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                     test = ui
                         .add_enabled(
@@ -136,9 +136,9 @@ impl Preview {
                                 && rig.is_some() && !self.link.conflict,
                             egui::Button::new("Test"),
                         )
-                        .on_hover_text("Run this code once in Edit mode")
+                        .on_hover_text("在编辑模式下运行一次此代码")
                         .clicked();
-                    if fragment.source.is_empty() && ui.button("Example").clicked() {
+                    if fragment.source.is_empty() && ui.button("示例").clicked() {
                         fragment.source = "print(rig.Name, name, parameter, frame)".into();
                         fragment.validate();
                     }
@@ -180,7 +180,7 @@ impl Preview {
                         form::toggle(ui, &mut fragment.enabled, "Run on marker");
                     },
                 );
-                ui.menu_button("Variables", |ui| {
+                ui.menu_button("变量", |ui| {
                     for (key, help) in [
                         ("rig", "Rig model"),
                         ("name", "Marker name"),
@@ -225,8 +225,8 @@ impl Preview {
             };
             ui.separator();
             ui.horizontal(|ui| {
-                ui.label(RichText::new("Existing effects").strong());
-                if ui.button("Test effects").clicked() {
+                ui.label(RichText::new("现有效果").strong());
+                if ui.button("测试效果").clicked() {
                     self.test.extend_from_slice(list);
                 }
             });
@@ -264,12 +264,12 @@ impl Preview {
                         },
                     );
                     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                        let keep = !form::icon_button(ui, "x", "Remove preview effect").clicked();
+                        let keep = !form::icon_button(ui, "x", "移除预览效果").clicked();
                         if particles {
                             ui.label(RichText::new("particles").weak().size(12.));
                             ui.add(egui::DragValue::new(&mut b.count).range(1..=1000));
                         } else {
-                            ui.label(RichText::new("Play once").weak().size(12.));
+                            ui.label(RichText::new("播放一次").weak().size(12.));
                         }
                         keep
                     })

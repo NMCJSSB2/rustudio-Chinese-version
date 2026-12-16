@@ -1531,7 +1531,7 @@ impl Editor {
                                     }
                                 });
                                 ui.separator();
-                                ui.label(RichText::new("Type Info").strong().small());
+                                ui.label(RichText::new("类型信息").strong().small());
                                 ui.horizontal(|ui| {
                                     for (lvl, name) in [(0, "T0 Native"), (1, "T1 All")] {
                                         if ui
@@ -1549,11 +1549,11 @@ impl Editor {
                                 ui.label(RichText::new("字节码分区").strong().small());
                                 ui.checkbox(
                                     &mut self.bytecode_panel.opts.dump_source,
-                                    "Interleave Source",
+                                    "交错显示源代码",
                                 );
                                 ui.checkbox(
                                     &mut self.bytecode_panel.opts.dump_lines,
-                                    "Line Numbers",
+                                    "行号",
                                 );
                                 ui.checkbox(
                                     &mut self.bytecode_panel.opts.dump_remarks,
@@ -1565,14 +1565,14 @@ impl Editor {
                                 );
                                 ui.checkbox(
                                     &mut self.bytecode_panel.opts.dump_locals,
-                                    "Local Live Ranges",
+                                    "局部变量生命周期范围",
                                 );
                                 ui.checkbox(
                                     &mut self.bytecode_panel.opts.dump_types,
-                                    "Type Annotations",
+                                    "类型注释",
                                 );
                                 ui.separator();
-                                ui.label(RichText::new("Native CodeGen Target").strong().small());
+                                ui.label(RichText::new("原生代码生成目标").strong().small());
                                 ui.horizontal_wrapped(|ui| {
                                     for t in NativeTarget::ALL {
                                         if ui
@@ -1589,7 +1589,7 @@ impl Editor {
                                 ui.separator();
                                 ui.checkbox(
                                     &mut self.bytecode_panel.follow_cursor,
-                                    "Highlight Editor Cursor Line",
+                                    "高亮编辑器光标所在行",
                                 );
                                 ui.checkbox(
                                     &mut self.bytecode_panel.auto_scroll_cursor,
@@ -1617,7 +1617,7 @@ impl Editor {
 
                         // Jump / Open script button
                         if let Some(r) = target {
-                            if icon_btn(ui, "file-code", false, "Open script in editor").clicked() {
+                            if icon_btn(ui, "file-code", false, "在编辑器中打开脚本").clicked() {
                                 open_script_req = Some((r, None));
                             }
                         }
@@ -1782,7 +1782,7 @@ impl Editor {
                         let filter_w = (ui.available_width() - 22.0).max(80.0);
                         ui.add(
                             egui::TextEdit::singleline(&mut self.bytecode_panel.filter)
-                                .hint_text("Filter opcodes, regs, symbols…")
+                                .hint_text("筛选操作码、寄存器和符号…")
                                 .desired_width(filter_w)
                                 .font(FontId::proportional(11.5)),
                         );
@@ -1834,7 +1834,7 @@ impl Editor {
                                             .color(theme::select())
                                             .size(12.0),
                                     )
-                                    .on_hover_text("Jump to error in script editor")
+                                    .on_hover_text("在脚本编辑器中跳转到错误位置")
                                     .clicked()
                                 {
                                     jump_line_clicked = Some(err.line);
@@ -2136,7 +2136,7 @@ impl Editor {
                                     }
                                     if let Some(ln) = line.source_line {
                                         ui.separator();
-                                        if ui.button(format!("Jump to Line {ln}")).clicked() {
+                                        if ui.button(format!("跳转到第 {ln} 行")).clicked() {
                                             jump_line_clicked = Some(ln);
                                             ui.close();
                                         }

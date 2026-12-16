@@ -2626,7 +2626,7 @@ impl Editor {
                                 .color(theme::text_dim()),
                         );
                         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                            if ui.small_button("Use Built-in Editor").clicked() {
+                            if ui.small_button("使用内置编辑器").clicked() {
                                 switch_to_builtin = true;
                             }
                         });
@@ -3875,7 +3875,7 @@ impl Editor {
                                 ui.close();
                             }
                             ui.separator();
-                            if ui.button("Select All").clicked() {
+                            if ui.button("全选").clicked() {
                                 pending_toolbar_action = Some(ScriptToolbarAction::SelectAll);
                                 ui.close();
                             }
@@ -3889,7 +3889,7 @@ impl Editor {
                                 ui.close();
                             }
                             ui.separator();
-                            if ui.button("Format Document").clicked() {
+                            if ui.button("格式化文档").clicked() {
                                 pending_toolbar_action = Some(ScriptToolbarAction::FormatDocument);
                                 ui.close();
                             }
@@ -4306,7 +4306,7 @@ impl Editor {
             if sticky_resp.hovered() {
                 ui.ctx().set_cursor_icon(egui::CursorIcon::PointingHand);
             }
-            if sticky_resp.on_hover_text("Click to jump to function definition").clicked() {
+            if sticky_resp.on_hover_text("点击跳转到函数定义").clicked() {
                 goto = Some(sf.start_line);
                 buf.pending_scroll_y = Some(center_y_for(sf.start_line));
                 ui.ctx().request_repaint();
@@ -4358,7 +4358,7 @@ impl Editor {
                                         Stroke::NONE
                                     })
                                     .corner_radius(4.0);
-                                    if ui.add(btn).on_hover_text("Toggle Problems panel").clicked() {
+                                    if ui.add(btn).on_hover_text("切换问题面板").clicked() {
                                         buf.show_diags = !buf.show_diags;
                                     }
                                 }
@@ -4373,7 +4373,7 @@ impl Editor {
                                         Stroke::NONE
                                     })
                                     .corner_radius(4.0);
-                                    if ui.add(btn).on_hover_text("Toggle Problems panel").clicked() {
+                                    if ui.add(btn).on_hover_text("切换问题面板").clicked() {
                                         buf.show_diags = !buf.show_diags;
                                     }
                                 }
@@ -4426,7 +4426,7 @@ impl Editor {
                                     buf.find.focus_query = true;
                                 }
                             }
-                            let gfind_tip = if touch_editor { "Find in All Scripts" } else { "Find in All Scripts (Ctrl+Shift+F)" };
+                            let gfind_tip = if touch_editor { "在所有脚本中查找" } else { "Find in All Scripts (Ctrl+Shift+F)" };
                             if decor::crisp_icon_btn(ui, "file-search", false, gfind_tip) {
                                 open_global_find = true;
                             }
@@ -4655,7 +4655,7 @@ impl Editor {
                         .stroke(Stroke::NONE)
                         .corner_radius(3.0),
                     )
-                    .on_hover_text(if mobile { "Go to Line" } else { "Go to Line (Ctrl+G)" });
+                    .on_hover_text(if mobile { "跳转到行" } else { "Go to Line (Ctrl+G)" });
                 if ln_btn.clicked() {
                     buf.goto_line.open = true;
                     buf.goto_line.focus = true;

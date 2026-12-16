@@ -163,10 +163,10 @@ impl Recovery {
         if let Some(e) = &self.error {
             ui.colored_label(ui.visuals().warn_fg_color, e);
         }
-        if self.blocked && ui.button("Start saving current scene").clicked() {
+        if self.blocked && ui.button("开始保存当前场景").clicked() {
             self.resume();
         }
-        ui.menu_button("Version history", |ui| {
+        ui.menu_button("版本历史", |ui| {
             for (title, dir) in [
                 ("This place", self.dir.clone()),
                 ("Untitled places", directory(&root(), None)),
@@ -180,7 +180,7 @@ impl Recovery {
                         ui.label(e);
                     }
                     Ok(files) if files.is_empty() => {
-                        ui.weak("No snapshots yet");
+                        ui.weak("还没有快照");
                     }
                     Ok(files) => {
                         for path in files {

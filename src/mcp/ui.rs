@@ -325,7 +325,7 @@ impl Editor {
                 );
             }
             self.ui_rects.insert("mcp.button", r);
-            if resp.on_hover_text(format!("MCP Server: {text}")).clicked() {
+            if resp.on_hover_text(format!("MCP 服务器：{text}")).clicked() {
                 self.mcp.panel_open = !self.mcp.panel_open;
             }
             return;
@@ -348,7 +348,7 @@ impl Editor {
         ui.painter().circle_filled(dot, 4.0, col);
         ui.painter().galley(Pos2::new(r.min.x + 18.0, r.center().y - galley.size().y / 2.0), galley, theme::text());
         self.ui_rects.insert("mcp.button", r);
-        if resp.on_hover_text(format!("MCP Server: {text}")).clicked() {
+        if resp.on_hover_text(format!("MCP 服务器：{text}")).clicked() {
             self.mcp.panel_open = !self.mcp.panel_open;
         }
     }
@@ -744,13 +744,13 @@ impl Editor {
         #[cfg(any(target_arch = "wasm32", target_os = "ios", target_os = "android"))]
         let forced = false;
 
-        section_heading(ui, "Server");
+        section_heading(ui, "服务器");
         ui.add_space(8.0);
         setting_row(ui, narrow, "MCP 服务器", |ui| {
             changed |= toggle_row(ui, &mut self.mcp.settings.enabled, None, touch_sized);
             if forced {
                 ui.add_space(3.0);
-                ui.label(RichText::new("Forced on via RUSTUDIO_MCP").size(11.5).color(theme::text_dim()));
+                ui.label(RichText::new("已通过 RUSTUDIO_MCP 强制启用").size(11.5).color(theme::text_dim()));
             }
         });
 
@@ -758,15 +758,15 @@ impl Editor {
         section_divider(ui);
         ui.add_space(12.0);
 
-        section_heading(ui, "Transport");
+        section_heading(ui, "传输方式");
         ui.add_space(8.0);
         setting_row(ui, narrow, "Protocol", |ui| {
             #[cfg(target_arch = "wasm32")]
-            ui.label(RichText::new("Streamable HTTP (WebSocket relay + OAuth 2.1)").size(12.5).color(theme::text()));
+            ui.label(RichText::new("可流式传输的 HTTP（WebSocket 中继 + OAuth 2.1）").size(12.5).color(theme::text()));
             #[cfg(any(target_os = "ios", target_os = "android"))]
-            ui.label(RichText::new("Streamable HTTP (Local 127.0.0.1 + Cloud Relay)").size(12.5).color(theme::text()));
+            ui.label(RichText::new("可流式传输的 HTTP（本地 127.0.0.1 + 云中继）").size(12.5).color(theme::text()));
             #[cfg(not(any(target_arch = "wasm32", target_os = "ios", target_os = "android")))]
-            ui.label(RichText::new("Streamable HTTP (127.0.0.1)").size(12.5).color(theme::text()));
+            ui.label(RichText::new("可流式传输的 HTTP（127.0.0.1）").size(12.5).color(theme::text()));
         });
         ui.add_space(8.0);
 
@@ -812,7 +812,7 @@ impl Editor {
                         mark_copied(ui.ctx(), "settings_url");
                     }
                     if secondary_small_btn(ui, "New URL", touch_sized)
-                        .on_hover_text("Rotates your session URL; existing clients will need the new URL")
+                        .on_hover_text("轮换会话 URL；现有客户端需要改用新的 URL。")
                         .clicked()
                     {
                         self.mcp.settings.session_id = super::settings::new_session_id();
@@ -832,7 +832,7 @@ impl Editor {
         section_divider(ui);
         ui.add_space(12.0);
 
-        section_heading(ui, "Authentication");
+        section_heading(ui, "身份验证");
         ui.add_space(8.0);
         setting_row(ui, narrow, "Require Token", |ui| {
             changed |= toggle_row(ui, &mut self.mcp.settings.require_token, None, touch_sized);
@@ -858,7 +858,7 @@ impl Editor {
                     mark_copied(ui.ctx(), "settings_token");
                 }
                 if secondary_small_btn(ui, "Rotate Token", touch_sized)
-                    .on_hover_text("Generates a new secret token")
+                    .on_hover_text("生成新的密钥令牌")
                     .clicked()
                 {
                     self.mcp.settings.token = super::settings::new_token();
@@ -888,7 +888,7 @@ impl Editor {
                     section_divider(ui);
                     ui.add_space(12.0);
                     ui.horizontal(|ui| {
-                        ui.label(RichText::new("Paired OAuth Clients").size(14.5).strong().color(Color32::WHITE));
+                        ui.label(RichText::new("已配对的 OAuth 客户端").size(14.5).strong().color(Color32::WHITE));
                         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                             if secondary_small_btn(ui, "Revoke All", touch_sized).clicked() {
                                 w.revoke_all_oauth();
@@ -931,7 +931,7 @@ impl Editor {
         let mut changed = false;
         let touch_sized = mcp_touch_sized(narrow);
 
-        section_heading(ui, "Allowed Tool Groups");
+        section_heading(ui, "允许的工具组");
         ui.add_space(10.0);
         for (i, g) in Group::ALL.iter().copied().enumerate() {
             if i > 0 {
@@ -953,7 +953,7 @@ impl Editor {
         section_divider(ui);
         ui.add_space(12.0);
 
-        section_heading(ui, "Confirmation Prompt");
+        section_heading(ui, "确认提示");
         ui.add_space(8.0);
         setting_row(ui, narrow, "Ask Before", |ui| {
             for c in [Confirm::Never, Confirm::Live, Confirm::Writes] {
@@ -973,7 +973,7 @@ impl Editor {
             ui.add_space(8.0);
             card_frame(ui, |ui| {
                 ui.horizontal(|ui| {
-                    ui.label(RichText::new("All calls allowed for this session.").size(12.0).color(theme::warn()));
+                    ui.label(RichText::new("本次会话允许所有调用。").size(12.0).color(theme::warn()));
                     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                         if secondary_small_btn(ui, "Ask Again", touch_sized).clicked() {
                             self.mcp.allow_all = false;
@@ -1049,7 +1049,7 @@ impl Editor {
             card_frame(ui, |ui| {
                 ui.add_space(12.0);
                 ui.vertical_centered(|ui| {
-                    ui.label(RichText::new("No MCP calls yet").size(13.0).color(theme::text_dim()));
+                    ui.label(RichText::new("尚无 MCP 调用").size(13.0).color(theme::text_dim()));
                 });
                 ui.add_space(12.0);
             });
@@ -1087,11 +1087,11 @@ impl Editor {
                     .id_salt(("mcp_act", a.id))
                     .show(ui, |ui| {
                         ui.add_space(4.0);
-                        ui.label(RichText::new("Arguments").size(11.0).color(theme::text_dim()));
+                        ui.label(RichText::new("参数").size(11.0).color(theme::text_dim()));
                         ui.label(RichText::new(&a.args).monospace().size(11.5).color(theme::text()));
                         if a.ok.is_some() {
                             ui.add_space(4.0);
-                            ui.label(RichText::new("Result").size(11.0).color(theme::text_dim()));
+                            ui.label(RichText::new("结果").size(11.0).color(theme::text_dim()));
                             let mut r = a.result.clone();
                             clip_text(&mut r, 1500);
                             ui.label(RichText::new(r).monospace().size(11.5).color(theme::text()));

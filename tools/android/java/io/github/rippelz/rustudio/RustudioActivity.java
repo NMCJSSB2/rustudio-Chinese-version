@@ -1450,13 +1450,10 @@ public class RustudioActivity extends NativeActivity {
             if (!isFocusable()) {
                 return null;
             }
-            // TYPE_TEXT_VARIATION_VISIBLE_PASSWORD is required alongside
-            // TYPE_TEXT_FLAG_NO_SUGGESTIONS to stop Samsung Keyboard / Gboard
-            // from auto-correcting or auto-spacing after `.` + uppercase (e.g.
-            // `game.R` -> `game R`, `Replicated.` -> `Replica `).
-            outAttrs.inputType = EditorInfo.TYPE_CLASS_TEXT
-                | EditorInfo.TYPE_TEXT_FLAG_NO_SUGGESTIONS
-                | EditorInfo.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD;
+            // Use a normal text input type so Android can invoke the user's
+            // configured IME, including Chinese and other multilingual keyboards.
+            // Password variations can force OEM secure keyboards on some devices.
+            outAttrs.inputType = EditorInfo.TYPE_CLASS_TEXT;
             outAttrs.imeOptions = EditorInfo.IME_ACTION_DONE
                 | EditorInfo.IME_FLAG_NO_EXTRACT_UI
                 | EditorInfo.IME_FLAG_NO_FULLSCREEN;

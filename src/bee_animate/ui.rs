@@ -550,7 +550,7 @@ pub fn show_extension_bar(
                                 egui::Slider::new(&mut extras.breakdown_bias, -0.25..=1.25)
                                     .custom_formatter(|v, _| format!("{:.0}%", v * 100.0)),
                             );
-                            if ui.small_button("Apply").clicked() {
+                            if ui.small_button("应用").clicked() {
                                 let b = extras.breakdown_bias;
                                 if bee_ops::apply_breakdown(state, b) > 0 {
                                     act.needs_rig_step = true;
@@ -856,7 +856,7 @@ fn show_bodymap_contents(
     ui.horizontal(|ui| {
         form::toggle(ui, &mut extras.multi_select_bodymap, "Multi-select");
         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-            if ui.button("Mirror").clicked() && bee_ops::mirror_pose_lr(state) > 0 {
+            if ui.button("镜像").clicked() && bee_ops::mirror_pose_lr(state) > 0 {
                 changed = true;
             }
         });
@@ -942,7 +942,7 @@ fn show_precision_dial_contents(
             ui.weak(
                 "Pick a joint in the viewport or track list to adjust its rotation and position.",
             );
-            if ui.button("Open body map").clicked() {
+            if ui.button("打开身体映射").clicked() {
                 extras.show_bodymap_window = true;
             }
         });
@@ -951,7 +951,7 @@ fn show_precision_dial_contents(
 
     ui.horizontal(|ui| {
         ui.spacing_mut().button_padding.x = 5.;
-        ui.label("Snap");
+        ui.label("吸附");
         for &(lbl, v) in &[("Free", 0.0f32), ("1°", 1.0), ("5°", 5.0), ("15°", 15.0)] {
             if ui
                 .selectable_label((extras.precision_snap_deg - v).abs() < 0.01, lbl)
@@ -961,7 +961,7 @@ fn show_precision_dial_contents(
             }
         }
         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-            if ui.button("Reset").clicked() {
+            if ui.button("重置").clicked() {
                 history::add_waypoint(state);
                 let tick = state.playback.playhead;
                 bee_ops::write_joint_cframe(
@@ -1100,7 +1100,7 @@ pub(super) fn show_retime_physics_tab(
     act: &mut BeeExtrasAction,
 ) {
     group(ui, "clock", "Retiming", |ui| {
-        ui.weak("Scale duration");
+        ui.weak("缩放时长");
         ui.horizontal(|ui| {
             let w = (ui.available_width() - 32.) / 5.;
             for (lbl, f) in [
@@ -1123,7 +1123,7 @@ pub(super) fn show_retime_physics_tab(
                     act.needs_rig_step = true;
                 }
             }
-            if ui.button("Reverse").clicked() && bee_ops::retime_reverse(state) > 0 {
+            if ui.button("反转").clicked() && bee_ops::retime_reverse(state) > 0 {
                 act.needs_rig_step = true;
             }
         });
@@ -1153,10 +1153,10 @@ pub(super) fn show_retime_physics_tab(
         });
         ui.horizontal(|ui| {
             ui.color_edit_button_srgb(&mut skin.past);
-            ui.label("Past");
+            ui.label("过去");
             ui.add_space(12.);
             ui.color_edit_button_srgb(&mut skin.future);
-            ui.label("Future");
+            ui.label("未来");
         });
         ui.add(
             egui::Slider::new(&mut skin.opacity, 0.05..=0.9)
@@ -1210,9 +1210,9 @@ pub(super) fn show_props_camera_tab(
     let tick = state.playback.playhead;
     group(ui, "cube", "Prop attachments", |ui| {
         if extras.props.is_empty() {
-            ui.weak("Select a part in Explorer to attach it to the rig.");
+            ui.weak("在资源管理器中选择一个零件，将其附加到骨架。");
         }
-        if ui.button("+  Attach selected part").clicked() {
+        if ui.button("+ 附加所选零件").clicked() {
             act.add_selected_prop = true;
         }
 
@@ -1274,7 +1274,7 @@ pub(super) fn show_props_camera_tab(
                     seed,
                 });
             }
-            if ui.button("+ Impact Frame").clicked() {
+            if ui.button("+ 冲击帧").clicked() {
                 extras.camera_fx.enabled = true;
                 extras.camera_fx.impacts.push(ImpactEvent {
                     tick,
@@ -1289,13 +1289,13 @@ pub(super) fn show_props_camera_tab(
                 let f = ((sh.tick as f64) * (state.frame_rate.max(1) as f64)
                     / (TICK_FREQUENCY as f64))
                     .round() as i32;
-                ui.label(format!("Shake f{f}"));
+                ui.label(format!("震动 f{f}"));
                 ui.add(
                     egui::DragValue::new(&mut sh.intensity)
                         .speed(0.1)
                         .range(0.1..=10.0),
                 );
-                if form::icon_button(ui, "trash", "Remove shake").clicked() {
+                if form::icon_button(ui, "trash", "移除震动").clicked() {
                     del_s = Some(i);
                 }
             });
@@ -1309,7 +1309,7 @@ pub(super) fn show_props_camera_tab(
                 let f = ((imp.tick as f64) * (state.frame_rate.max(1) as f64)
                     / (TICK_FREQUENCY as f64))
                     .round() as i32;
-                ui.label(format!("Impact f{f}"));
+                ui.label(format!("冲击效果 f{f}"));
                 if ui.button(imp.style.label()).clicked() {
                     let pos = ImpactStyle::ALL
                         .iter()
@@ -1317,7 +1317,7 @@ pub(super) fn show_props_camera_tab(
                         .unwrap_or(0);
                     imp.style = ImpactStyle::ALL[(pos + 1) % ImpactStyle::ALL.len()];
                 }
-                if form::icon_button(ui, "trash", "Remove impact").clicked() {
+                if form::icon_button(ui, "trash", "移除冲击效果").clicked() {
                     del_i = Some(i);
                 }
             });
@@ -1343,7 +1343,7 @@ pub(super) fn show_poses_export_tab(
         ui.horizontal_wrapped(|ui| {
             ui.add(
                 egui::TextEdit::singleline(&mut extras.new_pose_name)
-                    .hint_text("Pose name")
+                    .hint_text("姿势名称")
                     .desired_width((ui.available_width() - 110.).max(110.)),
             );
             if form::primary(ui, "Save pose").clicked() {
@@ -1365,7 +1365,7 @@ pub(super) fn show_poses_export_tab(
                     }
                     if !p.builtin {
                         tile.context_menu(|ui| {
-                            if ui.button("Delete pose").clicked() {
+                            if ui.button("删除姿势").clicked() {
                                 del_name = Some(p.name.clone());
                                 ui.close();
                             }
@@ -1378,17 +1378,17 @@ pub(super) fn show_poses_export_tab(
             extras.pose_library.delete(&dn);
         }
     });
-    group(ui, "file-export", "Animation events", |ui| {
+    group(ui, "file-export", "动画事件", |ui| {
         let count = bee_ops::clip_fragments(state).count();
         ui.weak(format!(
             "{count} fragments • Linked automatically in ReplicatedStorage"
         ));
         ui.monospace("Clip.Bind(track, rig)");
         ui.horizontal_wrapped(|ui| {
-            if ui.button("Open event script").clicked() {
+            if ui.button("打开事件脚本").clicked() {
                 act.open_module = true;
             }
-            if ui.button("Copy pose & event snapshot").clicked() {
+            if ui.button("复制姿势和事件快照").clicked() {
                 extras.export_status = Some(match bee_ops::generate_luau_modulescript(state) {
                     Ok(source) => {
                         ui.ctx().copy_text(source);

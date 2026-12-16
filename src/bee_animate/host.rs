@@ -327,7 +327,7 @@ impl NativePlugin for BeeAnimatePlugin {
 
     fn render_widget(&mut self, ui: &mut Ui, ctx: &mut NativeHostCtx<'_>) {
         if ctx.is_playing {
-            ui.label("Stop Play to edit the scene.");
+            ui.label("请先停止运行，再编辑场景。");
             return;
         }
         self.inner.state.viewport_dragger.pivot_mode.get_or_insert_default();
@@ -434,13 +434,13 @@ impl NativePlugin for BeeAnimatePlugin {
                 .resizable(false)
                 .show(ui.ctx(), |ui| {
                     crate::anim_editor::surfaces::style(ui);
-                    ui.label("Replace the current timeline and unsaved scene tracks?");
+                    ui.label("要替换当前时间轴和未保存的场景轨道吗？");
                     ui.horizontal(|ui| {
-                        if ui.button("Cancel").clicked() {
+                        if ui.button("取消").clicked() {
                             self.project.confirm_load = None;
                         }
                         if self.project.confirm_load.is_some()
-                            && ui.button("Open project").clicked()
+                            && ui.button("打开项目").clicked()
                         {
                             let bytes = self.project.confirm_load.take().unwrap();
                             #[cfg(not(target_arch = "wasm32"))]

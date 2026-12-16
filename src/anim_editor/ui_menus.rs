@@ -40,7 +40,7 @@ pub fn show_animation_clip_menu(ui: &mut Ui, state: &mut EditorState) -> Option<
 
     // 1. Load submenu
     ui.add_enabled_ui(has_saves, |ui| {
-        ui.menu_button("Load", |ui| {
+        ui.menu_button("加载", |ui| {
             let saves = state.rig_cache.anim_saves.clone();
             let legacy = state.rig_cache.legacy_anim_saves.clone();
             for entry in saves.into_iter().chain(legacy.into_iter()) {
@@ -56,7 +56,7 @@ pub fn show_animation_clip_menu(ui: &mut Ui, state: &mut EditorState) -> Option<
                     }
                     if ui
                         .small_button("×")
-                        .on_hover_text("Delete saved animation")
+                        .on_hover_text("删除已保存的动画")
                         .clicked()
                     {
                         cmd = Some(MenuCommand::DeleteSaved(entry.anim_ref));
@@ -73,7 +73,7 @@ pub fn show_animation_clip_menu(ui: &mut Ui, state: &mut EditorState) -> Option<
         .as_ref()
         .map(|a| a.metadata.name.clone())
         .unwrap_or_default();
-    if ui.button("Save").clicked() {
+    if ui.button("保存").clicked() {
         if current_name.is_empty() {
             state.active_dialog = ActiveDialog::SaveAs {
                 name: DEFAULT_ANIMATION_NAME.to_string(),
@@ -86,8 +86,8 @@ pub fn show_animation_clip_menu(ui: &mut Ui, state: &mut EditorState) -> Option<
     }
 
     // 3. Save As...
-    ui.menu_button("Save As...", |ui| {
-        if ui.button("New...").clicked() {
+    ui.menu_button("另存为…", |ui| {
+        if ui.button("新建…").clicked() {
             state.active_dialog = ActiveDialog::SaveAs {
                 name: if current_name.is_empty() {
                     DEFAULT_ANIMATION_NAME.to_string()
@@ -122,7 +122,7 @@ pub fn show_animation_clip_menu(ui: &mut Ui, state: &mut EditorState) -> Option<
     // 3b. Publish to Roblox... (top-level, matching Roblox Studio)
     let has_clip = state.animation_data.is_some();
     if ui
-        .add_enabled(has_clip, egui::Button::new("Publish to Roblox..."))
+        .add_enabled(has_clip, egui::Button::new("发布到 Roblox…"))
         .clicked()
     {
         cmd = Some(MenuCommand::PublishToRoblox);
@@ -132,31 +132,31 @@ pub fn show_animation_clip_menu(ui: &mut Ui, state: &mut EditorState) -> Option<
     ui.separator();
 
     // 4. Import submenu
-    ui.menu_button("Import", |ui| {
-        if ui.button("From Roblox...").clicked() {
+    ui.menu_button("导入", |ui| {
+        if ui.button("从 Roblox 导入…").clicked() {
             cmd = Some(MenuCommand::ImportFromRoblox);
             ui.close();
         }
-        if ui.button("From FBX Animation...").clicked() {
+        if ui.button("从 FBX 动画导入…").clicked() {
             cmd = Some(MenuCommand::ImportFbx);
             ui.close();
         }
-        if ui.button("From File (.rbxm/.rbxmx)...").clicked() {
+        if ui.button("从文件导入（.rbxm/.rbxmx）…").clicked() {
             cmd = Some(MenuCommand::ImportRbxm);
             ui.close();
         }
     });
 
     // 5. Export submenu
-    ui.menu_button("Export", |ui| {
+    ui.menu_button("导出", |ui| {
         if ui
-            .add_enabled(has_clip, egui::Button::new("Publish to Roblox..."))
+            .add_enabled(has_clip, egui::Button::new("发布到 Roblox…"))
             .clicked()
         {
             cmd = Some(MenuCommand::PublishToRoblox);
             ui.close();
         }
-        if ui.button("Export to File (.rbxm)...").clicked() {
+        if ui.button("导出到文件（.rbxm）…").clicked() {
             cmd = Some(MenuCommand::ExportRbxm);
             ui.close();
         }
@@ -165,7 +165,7 @@ pub fn show_animation_clip_menu(ui: &mut Ui, state: &mut EditorState) -> Option<
     ui.separator();
 
     // 6. Create New...
-    if ui.button("Create New...").clicked() {
+    if ui.button("新建…").clicked() {
         state.active_dialog = ActiveDialog::CreateNewAnimation {
             name: DEFAULT_ANIMATION_NAME.to_string(),
             error: None,
@@ -177,7 +177,7 @@ pub fn show_animation_clip_menu(ui: &mut Ui, state: &mut EditorState) -> Option<
 
     // 7. Set Animation Priority submenu (all 7 Enum.AnimationPriority values)
     let current_priority = state.animation_data.as_ref().map(|a| a.metadata.priority);
-    ui.menu_button("Set Animation Priority", |ui| {
+    ui.menu_button("设置动画优先级", |ui| {
         for &priority in AnimationPriority::MENU_ORDER {
             let checked = current_priority == Some(priority);
             let label = if checked {
@@ -206,7 +206,7 @@ pub fn show_animation_clip_menu(ui: &mut Ui, state: &mut EditorState) -> Option<
         .is_some_and(|a| a.metadata.end_tick > 0)
         && state.playback.play_state != PlayState::Record;
     if ui
-        .add_enabled(can_optimize, egui::Button::new("Optimize Keyframes..."))
+        .add_enabled(can_optimize, egui::Button::new("优化关键帧…"))
         .clicked()
     {
         cmd = Some(MenuCommand::OpenReduceKeyframes);
@@ -215,14 +215,14 @@ pub fn show_animation_clip_menu(ui: &mut Ui, state: &mut EditorState) -> Option<
 
     // Promote to Curves (for KeyframeSequence clips)
     if !state.is_channel_animation() && state.animation_data.is_some() {
-        if ui.button("Promote to Curves...").clicked() {
+        if ui.button("转换为曲线…").clicked() {
             state.active_dialog = ActiveDialog::PromoteToCurves;
             ui.close();
         }
     }
 
     // 9. Sanitize Animation
-    if ui.button("Sanitize Animation").clicked() {
+    if ui.button("清理动画数据").clicked() {
         cmd = Some(MenuCommand::SanitizeAnimation);
         ui.close();
     }
@@ -269,11 +269,11 @@ pub fn show_animation_clip_selector(
             let edit_w = (ui.available_width() - clear_w).max(120.0);
             ui.add(
                 egui::TextEdit::singleline(&mut state.menus.clip_selector_filter)
-                    .hint_text("Filter animations...")
+                    .hint_text("筛选动画…")
                     .desired_width(edit_w)
                     .font(FontId::proportional(theme.font_size_track - 1.0)),
             );
-            if has_filter && ui.small_button("×").on_hover_text("Clear filter").clicked() {
+            if has_filter && ui.small_button("×").on_hover_text("清除筛选").clicked() {
                 state.menus.clip_selector_filter.clear();
             }
         });
@@ -546,7 +546,7 @@ pub fn show_settings_menu(ui: &mut Ui, state: &mut EditorState) {
     let mut settings_changed = false;
 
     // 1. Timeline Unit
-    ui.menu_button("Timeline Unit", |ui| {
+    ui.menu_button("时间轴单位", |ui| {
         for &unit in TimelineUnit::ORDER {
             let checked = state.settings.timeline_unit == unit;
             let label = checked_label(checked, unit.label());
@@ -586,7 +586,7 @@ pub fn show_settings_menu(ui: &mut Ui, state: &mut EditorState) {
                     ui.close();
                 }
             }
-            if ui.button(checked_label(!is_preset, "Custom...")).clicked() {
+            if ui.button(checked_label(!is_preset, "自定义…")).clicked() {
                 state.active_dialog = ActiveDialog::ChangeFps {
                     text: state.frame_rate.to_string(),
                     error: None,
@@ -599,7 +599,7 @@ pub fn show_settings_menu(ui: &mut Ui, state: &mut EditorState) {
     // 3. Playback Speed
     let speed = state.playback.playback_speed;
     let speed_str = format_playback_speed(speed);
-    ui.menu_button(format!("Playback Speed: {speed_str}x"), |ui| {
+    ui.menu_button(format!("播放速度：{speed_str} 倍"), |ui| {
         let mut is_preset = false;
         for &preset in PLAYBACK_SPEEDS {
             let checked = (speed - preset).abs() < 1e-4;
@@ -613,7 +613,7 @@ pub fn show_settings_menu(ui: &mut Ui, state: &mut EditorState) {
                 ui.close();
             }
         }
-        if ui.button(checked_label(!is_preset, "Custom...")).clicked() {
+        if ui.button(checked_label(!is_preset, "自定义…")).clicked() {
             state.active_dialog = ActiveDialog::ChangePlaybackSpeed {
                 text: speed_str.clone(),
                 error: None,
@@ -667,7 +667,7 @@ pub fn show_settings_menu(ui: &mut Ui, state: &mut EditorState) {
                 }
             }
             let is_custom = matches!(gs, GridSpeedSetting::Custom(_));
-            if ui.button(checked_label(is_custom, "Custom...")).clicked() {
+            if ui.button(checked_label(is_custom, "自定义…")).clicked() {
                 state.active_dialog = ActiveDialog::ChangeGridSpeed {
                     text: format_grid_speed(resolved_grid_speed),
                     error: None,
@@ -681,14 +681,14 @@ pub fn show_settings_menu(ui: &mut Ui, state: &mut EditorState) {
 
     // 5. Show Animation Events
     if ui
-        .checkbox(&mut state.settings.show_events, "Show Animation Events")
+        .checkbox(&mut state.settings.show_events, "显示动画事件")
         .changed()
     {
         settings_changed = true;
     }
 
     // 6. Snap Mode
-    ui.menu_button("Snap Mode", |ui| {
+    ui.menu_button("吸附模式", |ui| {
         for mode in [SnapMode::Keyframes, SnapMode::Frames, SnapMode::None] {
             let checked = state.settings.snap_mode == mode;
             if ui.button(checked_label(checked, mode.label())).clicked() {
@@ -702,15 +702,15 @@ pub fn show_settings_menu(ui: &mut Ui, state: &mut EditorState) {
     ui.separator();
 
     // 7. Default Rotation Type
-    ui.menu_button("Default Rotation Type", |ui| {
+    ui.menu_button("默认旋转类型", |ui| {
         let is_euler = state.settings.default_rotation_type == TrackType::EulerAngles;
-        if ui.button(checked_label(is_euler, "Euler Angles")).clicked() {
+        if ui.button(checked_label(is_euler, "欧拉角")).clicked() {
             state.settings.default_rotation_type = TrackType::EulerAngles;
             settings_changed = true;
             ui.close();
         }
         let is_quat = state.settings.default_rotation_type == TrackType::Quaternion;
-        if ui.button(checked_label(is_quat, "Quaternions")).clicked() {
+        if ui.button(checked_label(is_quat, "四元数")).clicked() {
             state.settings.default_rotation_type = TrackType::Quaternion;
             settings_changed = true;
             ui.close();
@@ -718,7 +718,7 @@ pub fn show_settings_menu(ui: &mut Ui, state: &mut EditorState) {
     });
 
     // 8. Default Euler's Angles Order
-    ui.menu_button("Default Euler's Angles Order", |ui| {
+    ui.menu_button("默认欧拉角顺序", |ui| {
         for &order in EULER_ANGLES_ORDER {
             let checked = state.settings.default_euler_angles_order == order;
             if ui.button(checked_label(checked, order.as_str())).clicked() {
@@ -733,13 +733,13 @@ pub fn show_settings_menu(ui: &mut Ui, state: &mut EditorState) {
 
     // 9. Show Bones / 10. Show Floor Grid
     if ui
-        .checkbox(&mut state.settings.visualize_bones, "Show Bones")
+        .checkbox(&mut state.settings.visualize_bones, "显示骨骼")
         .changed()
     {
         settings_changed = true;
     }
     if ui
-        .checkbox(&mut state.settings.visualize_grid, "Show Floor Grid")
+        .checkbox(&mut state.settings.visualize_grid, "显示地面网格")
         .changed()
     {
         settings_changed = true;

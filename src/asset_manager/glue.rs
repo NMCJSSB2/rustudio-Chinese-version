@@ -394,7 +394,7 @@ impl Editor {
 
     pub fn asset_manager_open_import(&mut self) {
         let d = rfd::AsyncFileDialog::new()
-            .set_title("Import Assets")
+            .set_title("导入资源")
             .add_filter(
                 "All Supported Assets",
                 &[

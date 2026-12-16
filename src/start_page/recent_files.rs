@@ -110,12 +110,12 @@ impl Editor {
                 open = true;
                 ui.close();
             }
-            if ui.button("Copy path").clicked() {
+            if ui.button("复制路径").clicked() {
                 todo.push(Do::Copy(file.display().to_string()));
                 ui.close();
             }
             ui.separator();
-            if ui.button("Remove from Recent").clicked() {
+            if ui.button("从最近使用中移除").clicked() {
                 todo.push(Do::ForgetFile(file.to_owned()));
                 ui.close();
             }
@@ -152,7 +152,7 @@ impl Editor {
 
     pub(super) fn start_files(&mut self, ui: &mut egui::Ui, files: &[PathBuf], todo: &mut Vec<Do>) {
         if files.is_empty() {
-            ui.label(RichText::new("Files and folders you open show up here.").color(theme::text_dim()));
+            ui.label(RichText::new("你打开过的文件和文件夹会显示在这里。").color(theme::text_dim()));
             return;
         }
         let shown = self.capped(ui, "files", files.len());

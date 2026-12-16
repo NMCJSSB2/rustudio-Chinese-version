@@ -16,9 +16,9 @@ pub struct Manage {
     /// The custom device being edited (not applied yet).
     pub draft: Option<Device>,
     pub error: Option<String>,
-    /// "Add devices": the Standard devices to list, ticked.
+    /// "添加设备": the Standard devices to list, ticked.
     pub adding: Option<Vec<(String, bool)>>,
-    /// Memory "Custom": the typed text.
+    /// Memory "自定义": the typed text.
     pub memory_text: Option<String>,
 }
 
@@ -97,15 +97,15 @@ pub fn window(ctx: &egui::Context, m: &mut Manage, custom: &mut CustomDevices) -
     if let Some(list) = m.adding.as_mut() {
         let mut keep = true;
         let mut update = false;
-        egui::Window::new("Add devices").collapsible(false).resizable(false).open(&mut keep).show(ctx, |ui| {
-            ui.label("Select which devices appear in the Standard list.");
+        egui::Window::new("添加设备").collapsible(false).resizable(false).open(&mut keep).show(ctx, |ui| {
+            ui.label("选择要显示在标准设备列表中的设备。");
             egui::ScrollArea::vertical().max_height(300.0).show(ui, |ui| {
                 for (id, on) in list.iter_mut() {
                     let name = devices::preset(id).map_or(id.clone(), |d| d.name.clone());
                     ui.checkbox(on, name);
                 }
             });
-            if ui.button("Update").clicked() {
+            if ui.button("更新").clicked() {
                 update = true;
             }
         });
@@ -130,8 +130,8 @@ pub fn window(ctx: &egui::Context, m: &mut Manage, custom: &mut CustomDevices) -
 
 fn left_lists(ui: &mut egui::Ui, m: &mut Manage, custom: &mut CustomDevices, out: &mut Outcome) {
     ui.horizontal(|ui| {
-        ui.label(RichText::new("Custom").strong());
-        if ui.small_button("+").on_hover_text("New device").clicked() {
+        ui.label(RichText::new("自定义").strong());
+        if ui.small_button("+").on_hover_text("新建设备").clicked() {
             let d = devices::new_device(m.tab, &custom.devices);
             m.selected = Some(d.id.clone());
             m.draft = Some(d);
@@ -149,7 +149,7 @@ fn left_lists(ui: &mut egui::Ui, m: &mut Manage, custom: &mut CustomDevices, out
                 m.error = None;
                 m.memory_text = None;
             }
-            if ui.small_button("🗑").on_hover_text("Delete").clicked() {
+            if ui.small_button("🗑").on_hover_text("删除").clicked() {
                 remove = Some(d.id.clone());
             }
         });
@@ -164,8 +164,8 @@ fn left_lists(ui: &mut egui::Ui, m: &mut Manage, custom: &mut CustomDevices, out
     }
     ui.add_space(8.0);
     ui.horizontal(|ui| {
-        ui.label(RichText::new("Standard").strong());
-        if ui.small_button("+").on_hover_text("Add devices").clicked() {
+        ui.label(RichText::new("标准").strong());
+        if ui.small_button("+").on_hover_text("添加设备").clicked() {
             let list = devices::presets()
                 .iter()
                 .filter(|d| d.button() == m.tab)
@@ -185,7 +185,7 @@ fn left_lists(ui: &mut egui::Ui, m: &mut Manage, custom: &mut CustomDevices, out
                     m.draft = None;
                     m.error = None;
                 }
-                if ui.small_button("×").on_hover_text("Remove from the list").clicked() {
+                if ui.small_button("×").on_hover_text("从列表中移除").clicked() {
                     custom.hidden_standard.push(d.id.clone());
                     out.changed = true;
                 }
@@ -198,16 +198,16 @@ fn right_form(ui: &mut egui::Ui, m: &mut Manage, custom: &mut CustomDevices, out
     let standard = m.selected.as_deref().and_then(devices::preset).cloned();
     let Some(mut d) = m.draft.clone().or(standard.clone()) else {
         ui.add_space(150.0);
-        ui.vertical_centered(|ui| ui.label(RichText::new("Add a custom device or select a standard device.").color(theme::text_dim())));
+        ui.vertical_centered(|ui| ui.label(RichText::new("添加自定义设备或选择标准设备。").color(theme::text_dim())));
         return;
     };
     let editable = standard.is_none();
     ui.add_enabled_ui(editable, |ui| {
         egui::Grid::new("devsim_manage_form").num_columns(2).spacing(vec2(10.0, 6.0)).show(ui, |ui| {
-            ui.label("Name");
-            ui.add(egui::TextEdit::singleline(&mut d.name).hint_text("Device name").desired_width(220.0));
+            ui.label("名称");
+            ui.add(egui::TextEdit::singleline(&mut d.name).hint_text("设备名称").desired_width(220.0));
             ui.end_row();
-            ui.label("Platform");
+            ui.label("平台");
             egui::ComboBox::from_id_salt("devsim_platform").selected_text(d.platform.label()).width(220.0).show_ui(ui, |ui| {
                 for p in devices::platforms(m.tab) {
                     ui.selectable_value(&mut d.platform, *p, p.label());
@@ -215,26 +215,26 @@ fn right_form(ui: &mut egui::Ui, m: &mut Manage, custom: &mut CustomDevices, out
             });
             ui.end_row();
         });
-        egui::CollapsingHeader::new("Display").default_open(true).show(ui, |ui| {
+        egui::CollapsingHeader::new("显示").default_open(true).show(ui, |ui| {
             egui::Grid::new("devsim_manage_display").num_columns(2).spacing(vec2(10.0, 6.0)).show(ui, |ui| {
-                ui.label("Dimensions");
+                ui.label("尺寸");
                 ui.horizontal(|ui| {
                     ui.add(egui::DragValue::new(&mut d.size[0]).prefix("W "));
                     ui.add(egui::DragValue::new(&mut d.size[1]).prefix("H "));
                 });
                 ui.end_row();
-                ui.label("Pixel density");
+                ui.label("像素密度");
                 ui.add(egui::DragValue::new(&mut d.ppi).suffix(" PPI").speed(1.0));
                 ui.end_row();
             });
         });
-        egui::CollapsingHeader::new("Performance").default_open(true).show(ui, |ui| {
+        egui::CollapsingHeader::new("性能").default_open(true).show(ui, |ui| {
             ui.horizontal(|ui| {
-                ui.label("Memory");
+                ui.label("内存");
                 let gb = d.memory_mb as f32 / 1024.0;
                 let opts = devices::memory_options(m.tab);
                 let is_custom = m.memory_text.is_some() || !opts.iter().any(|o| (o - gb).abs() < 1e-3);
-                let label = if is_custom { "Custom".to_string() } else { format!("{gb} GB") };
+                let label = if is_custom { "自定义".to_string() } else { format!("{gb} GB") };
                 egui::ComboBox::from_id_salt("devsim_memory").selected_text(label).width(110.0).show_ui(ui, |ui| {
                     for o in opts {
                         if ui.selectable_label(!is_custom && (o - gb).abs() < 1e-3, format!("{o} GB")).clicked() {
@@ -242,7 +242,7 @@ fn right_form(ui: &mut egui::Ui, m: &mut Manage, custom: &mut CustomDevices, out
                             m.memory_text = None;
                         }
                     }
-                    if ui.selectable_label(is_custom, "Custom").clicked() {
+                    if ui.selectable_label(is_custom, "自定义").clicked() {
                         m.memory_text = Some(format!("{gb}"));
                     }
                 });
@@ -259,8 +259,8 @@ fn right_form(ui: &mut egui::Ui, m: &mut Manage, custom: &mut CustomDevices, out
                 }
             });
         });
-        egui::CollapsingHeader::new("Keyboard settings").default_open(false).show(ui, |ui| {
-            ui.label("Keyboard height");
+        egui::CollapsingHeader::new("键盘设置").default_open(false).show(ui, |ui| {
+            ui.label("键盘高度");
             ui.horizontal(|ui| {
                 ui.add(egui::DragValue::new(&mut d.keyboard_height[0]).prefix("Portrait "));
                 ui.add(egui::DragValue::new(&mut d.keyboard_height[1]).prefix("Landscape "));
@@ -277,9 +277,9 @@ fn right_form(ui: &mut egui::Ui, m: &mut Manage, custom: &mut CustomDevices, out
     // Studio's order, at the right: Apply, Cancel, Duplicate.
     let (mut apply, mut cancel, mut duplicate) = (false, false, false);
     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-        duplicate = ui.button("Duplicate").clicked();
-        cancel = ui.button("Cancel").clicked();
-        apply = ui.add_enabled(editable, egui::Button::new("Apply").fill(theme::accent())).clicked();
+        duplicate = ui.button("复制").clicked();
+        cancel = ui.button("取消").clicked();
+        apply = ui.add_enabled(editable, egui::Button::new("应用").fill(theme::accent())).clicked();
     });
     if duplicate {
         let mut copy = d.clone();
